@@ -6,12 +6,21 @@ export type PendingMoves = Readonly<Record<string, CandidateStage>>;
 /** A column's place on screen, in viewport pixels. */
 export type StageRect = { stage: CandidateStage; left: number; top: number; right: number; bottom: number };
 
-/** The board as shown: server data with unconfirmed moves laid over it. */
+/**
+ * The board as shown: server data with unconfirmed moves laid over it. Moving candidates come
+ * first, because the API lists the latest change first.
+ */
 export function overlayPending(candidates: Candidate[], pending: PendingMoves): Candidate[] {
-  return candidates.map((candidate) => {
-    const stage = pending[candidate.id];
-    return stage ? { ...candidate, stage } : candidate;
-  });
+  const moving = candidates
+    .filter((candidate) => candidate.id in pending)
+    .map((candidate) => ({ ...candidate, stage: pending[candidate.id] }));
+  return [...moving, ...candidates.filter((candidate) => !(candidate.id in pending))];
+}
+
+/** Puts a saved candidate in the list, first like the API does. */
+export function replaceSaved(candidates: Candidate[], saved: Candidate): Candidate[] {
+  const others = candidates.filter((candidate) => candidate.id !== saved.id);
+  return others.length === candidates.length ? candidates : [saved, ...others];
 }
 
 /** The column under a point, or `null` between or outside columns. */

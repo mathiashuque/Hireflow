@@ -3,33 +3,22 @@
 import { use, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { ApiError, ApiUnavailableError } from "@/lib/api/client";
+import { ApiUnavailableError } from "@/lib/api/client";
 import { getJob, type JobOpening } from "@/lib/api/jobs";
 import { getWorkspace, type WorkspaceDetail } from "@/lib/api/workspaces";
-import {
-  CANDIDATE_STAGES,
-  isConcurrencyConflict,
-  isNoOpStageConflict,
-  listCandidates,
-  moveCandidateStage,
-  type Candidate,
-  type CandidateStage,
-} from "@/lib/api/candidates";
+import { listCandidates, type Candidate } from "@/lib/api/candidates";
+import { mergeFresh, replaceSaved } from "@/lib/board";
 import { JobStatusBadge } from "@/components/JobStatusBadge";
 import { AddCandidateModal } from "@/components/AddCandidateModal";
-import { CandidateStageMoveControl } from "@/components/CandidateStageMoveControl";
+import { CandidateBoard } from "@/components/board/CandidateBoard";
 import { AppShell } from "@/components/shell/AppShell";
 import { Breadcrumbs } from "@/components/shell/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
-import { AnimatedStatus, StatusBanner } from "@/components/ui/StatusBanner";
 import { Reveal } from "@/components/motion/Reveal";
-import { staggerContainer, staggerItem } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
-import { candidateStageLabel } from "@/i18n/enumLabels";
 
 type PageState =
   | { status: "loading" }
@@ -45,7 +34,6 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
   const { dict, href } = useI18n();
   const [state, setState] = useState<PageState>({ status: "loading" });
   const [showAddModal, setShowAddModal] = useState(false);
-  const [moveNotice, setMoveNotice] = useState<string | null>(null);
 
   const fetchState = useCallback(async (): Promise<PageState> => {
     try {
@@ -70,9 +58,29 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
     }
   }, [workspaceId, jobId]);
 
+  // Keeps a loaded board on screen when a background reload fails, and never lets a slow
+  // reload bring back a stage that a later save has already changed.
   const refresh = useCallback(() => {
-    void fetchState().then(setState);
+    void fetchState().then((next) =>
+      setState((current) => {
+        if (current.status !== "ready") {
+          return next;
+        }
+        if (next.status === "ready") {
+          return { ...next, candidates: mergeFresh(current.candidates, next.candidates) };
+        }
+        return next.status === "not-found" ? next : current;
+      }),
+    );
   }, [fetchState]);
+
+  const replaceCandidate = useCallback((saved: Candidate) => {
+    setState((current) =>
+      current.status === "ready"
+        ? { ...current, candidates: replaceSaved(current.candidates, saved) }
+        : current,
+    );
+  }, []);
 
   const retry = useCallback(() => {
     setState({ status: "loading" });
@@ -110,30 +118,6 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
     );
   }
 
-  async function handleMove(candidate: Candidate, target: CandidateStage) {
-    setMoveNotice(null);
-    try {
-      await moveCandidateStage(workspaceId, candidate.id, { stage: target, version: candidate.version });
-      refresh();
-    } catch (error) {
-      if (error instanceof ApiUnavailableError) {
-        throw error;
-      }
-      if (isNoOpStageConflict(error)) {
-        throw new Error(dict.jobs.moveCandidateAlreadyInStage);
-      }
-      if (isConcurrencyConflict(error)) {
-        setMoveNotice(dict.jobs.moveNotice(candidate.name));
-        refresh();
-        return;
-      }
-      if (error instanceof ApiError && error.status === 403) {
-        throw new Error(dict.jobs.movePermissionDenied);
-      }
-      throw new Error(dict.jobs.moveFailed);
-    }
-  }
-
   return (
     <AppShell maxWidth="2xl">
       <Breadcrumbs
@@ -151,10 +135,10 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
       <div className="mt-6">
         <BoardContent
           state={state}
-          moveNotice={moveNotice}
           onRetry={retry}
           onAddClick={() => setShowAddModal(true)}
-          onMove={handleMove}
+          onSaved={replaceCandidate}
+          onStale={refresh}
         />
       </div>
 
@@ -176,16 +160,16 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
 
 function BoardContent({
   state,
-  moveNotice,
   onRetry,
   onAddClick,
-  onMove,
+  onSaved,
+  onStale,
 }: {
   state: PageState;
-  moveNotice: string | null;
   onRetry: () => void;
   onAddClick: () => void;
-  onMove: (candidate: Candidate, target: CandidateStage) => Promise<void>;
+  onSaved: (candidate: Candidate) => void;
+  onStale: () => void;
 }) {
   const { dict, href } = useI18n();
 
@@ -222,11 +206,6 @@ function BoardContent({
   const canManage = workspace.role === "Owner" || workspace.role === "Recruiter";
   const canAdd = canManage && job.status === "Open";
 
-  const columns = CANDIDATE_STAGES.map((stage) => ({
-    stage,
-    candidates: candidates.filter((candidate) => candidate.stage === stage),
-  }));
-
   return (
     <Reveal className="flex flex-col gap-8">
       <PageHeader
@@ -244,63 +223,19 @@ function BoardContent({
         <JobStatusBadge status={job.status} />
       </div>
 
-      <AnimatedStatus id={moveNotice}>
-        <StatusBanner tone="warning">{moveNotice}</StatusBanner>
-      </AnimatedStatus>
-
       {canManage && !canAdd ? (
         <p className="text-sm text-warning-text">
           {job.status === "Draft" ? dict.jobs.draftNotice : dict.jobs.closedNotice}
         </p>
       ) : null}
 
-      <div role="group" aria-label={dict.a11y.pipelineBoard} className="flex gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
-        {columns.map(({ stage, candidates: stageCandidates }) => (
-          <div
-            key={stage}
-            aria-label={dict.jobs.stageColumnLabel(candidateStageLabel(dict, stage), stageCandidates.length)}
-            className="flex w-64 shrink-0 flex-col gap-3 rounded-lg border border-border bg-surface-muted p-3 sm:w-auto"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-text-primary">{candidateStageLabel(dict, stage)}</h2>
-              <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-text-secondary ring-1 ring-border">
-                {stageCandidates.length}
-              </span>
-            </div>
-
-            {stageCandidates.length === 0 ? (
-              <p className="text-xs text-text-muted">{dict.jobs.noCandidatesInStage}</p>
-            ) : (
-              <motion.ul initial="hidden" animate="show" variants={staggerContainer} layout className="flex flex-col gap-2">
-                {stageCandidates.map((candidate) => (
-                  <motion.li
-                    key={candidate.id}
-                    layout
-                    variants={staggerItem}
-                    className="rounded-lg border border-border bg-surface p-3"
-                  >
-                    <Link
-                      href={href(`/workspaces/${workspace.id}/candidates/${candidate.id}`)}
-                      className="text-sm font-medium text-text-primary hover:underline"
-                    >
-                      {candidate.name}
-                    </Link>
-                    {canManage ? (
-                      <div className="mt-2">
-                        <CandidateStageMoveControl
-                          currentStage={candidate.stage}
-                          labelPrefix={dict.candidates.movePrefix(candidate.name)}
-                          onMove={(target) => onMove(candidate, target)}
-                        />
-                      </div>
-                    ) : null}
-                  </motion.li>
-                ))}
-              </motion.ul>
-            )}
-          </div>
-        ))}
-      </div>
+      <CandidateBoard
+        workspaceId={workspace.id}
+        candidates={candidates}
+        canManage={canManage}
+        onSaved={onSaved}
+        onStale={onStale}
+      />
 
       {!canManage ? <p className="text-xs text-text-muted">{dict.jobs.readOnlyCandidatesNotice}</p> : null}
     </Reveal>

@@ -14,7 +14,10 @@ type CandidateStageMoveControlProps = {
   labelPrefix?: string;
 };
 
-/** An explicit, keyboard-accessible stage select plus Move button — the required non-drag way to move a candidate. */
+/**
+ * The way to move a candidate without dragging: pick a stage, then confirm. The button only
+ * appears once another stage is picked.
+ */
 export function CandidateStageMoveControl({ currentStage, disabled, onMove, labelPrefix }: CandidateStageMoveControlProps) {
   const { dict } = useI18n();
   const selectId = useId();
@@ -59,9 +62,11 @@ export function CandidateStageMoveControl({ currentStage, disabled, onMove, labe
             </option>
           ))}
         </select>
-        <Button size="sm" variant="primary" disabled={disabled || isMoving || isNoOp} onClick={handleMove}>
-          {isMoving ? dict.candidates.moving : dict.candidates.move}
-        </Button>
+        {isNoOp && !isMoving ? null : (
+          <Button size="sm" variant="primary" disabled={disabled || isMoving} onClick={handleMove}>
+            {isMoving ? dict.candidates.moving : dict.candidates.move}
+          </Button>
+        )}
       </div>
       <AnimatedStatus id={error}>
         <p role="alert" className="text-xs text-danger-text">

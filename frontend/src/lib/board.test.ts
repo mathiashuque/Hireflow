@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { candidate } from "@/test/candidates";
-import { mergeFresh, overlayPending, stageAtPoint, type StageRect } from "./board";
+import { mergeFresh, overlayPending, replaceSaved, stageAtPoint, type StageRect } from "./board";
 
 describe("overlayPending", () => {
   it("shows pending candidates in their new stage and leaves the rest alone", () => {
@@ -10,6 +10,23 @@ describe("overlayPending", () => {
     expect(result.map((c) => c.stage)).toEqual(["Interview", "Offer"]);
     expect(result[1]).toBe(b);
     expect(a.stage).toBe("Applied");
+  });
+});
+
+describe("order", () => {
+  // The API lists the latest change first.
+  it("puts a moving candidate first, and keeps it there once saved", () => {
+    const list = [candidate("a"), candidate("b"), candidate("c")];
+    const ids = (items: { id: string }[]) => items.map((item) => item.id).join("");
+    expect(ids(overlayPending(list, { c: "Offer" }))).toBe("cab");
+    const saved = candidate("c", { stage: "Offer", version: "v2" });
+    const after = replaceSaved(list, saved);
+    expect(ids(after)).toBe("cab");
+    expect(after[0]).toBe(saved);
+  });
+
+  it("does not bring back a candidate that is no longer on the board", () => {
+    expect(replaceSaved([candidate("a")], candidate("z"))).toEqual([candidate("a")]);
   });
 });
 
