@@ -20,7 +20,7 @@ export function RecentActivityFeed({ workspaceId, activity }: { workspaceId: str
       initial="hidden"
       animate="show"
       variants={staggerContainer}
-      className="relative flex flex-col gap-5 border-l border-border pl-7"
+      className="relative flex flex-col gap-5 ml-3 border-l border-border pl-7"
     >
       {activity.map((entry) => (
         <ActivityItem key={entry.id} workspaceId={workspaceId} entry={entry} />
@@ -36,11 +36,11 @@ function ActivityItem({ workspaceId, entry }: { workspaceId: string; entry: Over
     <motion.li variants={staggerItem} className="relative">
       <span
         aria-hidden="true"
-        className="absolute top-0.5 -left-[calc(1.75rem+1px)] flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-text-secondary"
+        className="absolute top-0.5 -left-[calc(2.5rem+0.5px)] flex h-6 w-6 items-center justify-center rounded-full border border-border bg-canvas text-text-secondary"
       >
         <ActivityIcon kind={entry.kind} />
       </span>
-      <p className="text-sm text-text-primary">{describe(dict, href, workspaceId, entry)}</p>
+      <p className="text-sm break-words text-text-primary">{describe(dict, href, workspaceId, entry)}</p>
       <p className="mt-1 text-xs text-text-muted">
         {entry.actorDisplayName ?? dict.common.formerMember} · {formatRelativeTime(entry.occurredAt)}
       </p>
@@ -104,7 +104,7 @@ function describe(
   const jobLink = entry.jobId ? (
     <Link
       href={href(`/workspaces/${workspaceId}/jobs/${entry.jobId}/candidates`)}
-      className="font-medium text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="font-medium text-brand hover:underline"
     >
       {entry.jobTitle}
     </Link>
@@ -113,7 +113,7 @@ function describe(
   const candidateLink = entry.candidateId ? (
     <Link
       href={href(`/workspaces/${workspaceId}/candidates/${entry.candidateId}`)}
-      className="font-medium text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="font-medium text-brand hover:underline"
     >
       {entry.candidateName}
     </Link>

@@ -65,7 +65,7 @@ export function CandidateNoteComposer({ onSubmit }: CandidateNoteComposerProps) 
         disabled={isSubmitting}
         rows={4}
         placeholder={dict.candidates.addNotePlaceholder}
-        className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+        className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
       />
 
       <div className="flex items-center justify-between gap-3">

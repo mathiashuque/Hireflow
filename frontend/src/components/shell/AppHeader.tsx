@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
-import { tapScale } from "@/lib/motion";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { Button } from "@/components/ui/Button";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 /** Persistent authenticated top bar: Hireflow/dashboard affordance, signed-in user, and logout. */
@@ -14,29 +14,24 @@ export function AppHeader() {
   const { dict, href } = useI18n();
 
   return (
-    <header className="border-b border-border bg-surface/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-canvas/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl h-14 items-center justify-between gap-3 px-4 sm:px-8">
         <Link
           href={href("/dashboard")}
-          className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="rounded-sm"
         >
-          <BrandMark />
+          <BrandMark compactOnMobile />
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
+          <ThemeToggle />
           {user ? (
-            <span className="hidden text-sm text-text-secondary sm:inline">{user.displayName}</span>
+            <span className="hidden max-w-48 truncate px-1 text-sm text-text-secondary sm:inline">{user.displayName}</span>
           ) : null}
-          <motion.button
-            type="button"
-            whileTap={tapScale.whileTap}
-            transition={tapScale.transition}
-            onClick={() => void logout()}
-            className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
+          <Button variant="ghost" size="sm" onClick={() => void logout()}>
             {dict.nav.logout}
-          </motion.button>
+          </Button>
         </div>
       </div>
     </header>

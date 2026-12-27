@@ -1,43 +1,66 @@
 @import "tailwindcss";
 
+/*
+ * Each color is one light/dark pair. The system setting decides which half applies,
+ * unless the visitor picked a theme, which sets data-theme on <html> (src/lib/theme.ts).
+ */
 :root {
+  color-scheme: light dark;
+
   /* Canvas & surfaces */
-  --color-canvas: #f7f8fb;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f8;
-  --color-border: #e2e5ec;
-  --color-border-strong: #c9cedb;
+  --color-canvas: light-dark(#fafaf7, #0d1220);
+  --color-surface: light-dark(#ffffff, #151b2c);
+  --color-surface-muted: light-dark(#f1f1ec, #1d2438);
+  --color-border: light-dark(#e4e4dd, #262e44);
+  --color-border-strong: light-dark(#c9cad0, #3b4560);
 
   /* Text hierarchy */
-  --color-text-primary: #0f1420;
-  --color-text-secondary: #4b5468;
-  --color-text-muted: #8993a8;
-  --color-text-inverted: #ffffff;
+  --color-text-primary: light-dark(#14161f, #eef0f7);
+  --color-text-secondary: light-dark(#4a4f5e, #b6bdd0);
+  --color-text-muted: light-dark(#666b7a, #929bb2);
 
-  /* Brand & accent */
-  --color-brand: #4338ca;
-  --color-brand-strong: #362d9c;
-  --color-brand-soft: #eef0fd;
-  --color-accent: #4f46e5;
+  /* Brand: `brand` for text and lines, `brand-solid` for fills behind `on-brand` text */
+  --color-brand: light-dark(#4338ca, #a9a6ff);
+  --color-brand-strong: light-dark(#362d9c, #c3c1ff);
+  --color-brand-soft: light-dark(#eceafd, #25264d);
+  --color-brand-solid: light-dark(#4338ca, #5a50e0);
+  --color-brand-solid-hover: light-dark(#362d9c, #4b41cc);
+  --color-on-brand: light-dark(#ffffff, #ffffff);
 
   /* Status */
-  --color-success: #0f766e;
-  --color-success-soft: #ecfdf5;
-  --color-success-text: #047857;
-  --color-warning: #b45309;
-  --color-warning-soft: #fffbeb;
-  --color-warning-text: #92400e;
-  --color-danger: #b91c1c;
-  --color-danger-soft: #fef2f2;
-  --color-danger-text: #b91c1c;
+  --color-success-soft: light-dark(#ecfdf5, #0f2f29);
+  --color-success-text: light-dark(#047857, #5eddb0);
+  --color-warning-soft: light-dark(#fffbeb, #33270f);
+  --color-warning-text: light-dark(#92400e, #f5c25c);
+  --color-danger-soft: light-dark(#fef2f2, #3a1a22);
+  --color-danger-text: light-dark(#b91c1c, #ff9d9d);
+
+  /* Candidate stages, the same on every screen */
+  --color-stage-applied-soft: light-dark(#eceef2, #252d40);
+  --color-stage-applied-text: light-dark(#475063, #b9c2d6);
+  --color-stage-applied-fill: light-dark(#9aa6bb, #7f8ba5);
+  --color-stage-screening-soft: light-dark(#e6f4fd, #10304a);
+  --color-stage-screening-text: light-dark(#0369a1, #7cc8f8);
+  --color-stage-screening-fill: light-dark(#38a8e6, #3f9fd8);
+  --color-stage-interview-soft: light-dark(#f6eafe, #3a1d47);
+  --color-stage-interview-text: light-dark(#86198f, #ecabf5);
+  --color-stage-interview-fill: light-dark(#bd62d3, #b765cc);
+  --color-stage-offer-soft: light-dark(#e3f8ee, #0f352c);
+  --color-stage-offer-text: light-dark(#047857, #5eddb0);
+  --color-stage-offer-fill: light-dark(#2fb589, #35b088);
+  --color-stage-rejected-soft: light-dark(#fdecef, #411c2a);
+  --color-stage-rejected-text: light-dark(#be123c, #ff9fb2);
+  --color-stage-rejected-fill: light-dark(#ef6f8c, #e06a86);
+
+  /* Behind dialogs */
+  --color-overlay: light-dark(rgb(13 18 32 / 0.45), rgb(0 0 0 / 0.65));
 
   /* Shadows & radii */
-  --shadow-card: 0 1px 2px rgba(15, 20, 32, 0.04), 0 8px 24px -12px rgba(15, 20, 32, 0.12);
-  --shadow-card-hover: 0 2px 4px rgba(15, 20, 32, 0.05), 0 16px 32px -14px rgba(15, 20, 32, 0.16);
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --shadow-float: 0 24px 60px -24px light-dark(rgb(13 18 32 / 0.35), rgb(0 0 0 / 0.8));
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
 
   /* Motion timing (mirrors src/lib/motion.ts for non-Motion CSS transitions) */
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
@@ -46,6 +69,14 @@
 
   --background: var(--color-canvas);
   --foreground: var(--color-text-primary);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -60,10 +91,31 @@
   --color-brand: var(--color-brand);
   --color-brand-strong: var(--color-brand-strong);
   --color-brand-soft: var(--color-brand-soft);
-  --color-accent: var(--color-accent);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-danger: var(--color-danger);
+  --color-brand-solid: var(--color-brand-solid);
+  --color-brand-solid-hover: var(--color-brand-solid-hover);
+  --color-on-brand: var(--color-on-brand);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-text: var(--color-success-text);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-text: var(--color-warning-text);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-text: var(--color-danger-text);
+  --color-stage-applied-soft: var(--color-stage-applied-soft);
+  --color-stage-applied-text: var(--color-stage-applied-text);
+  --color-stage-applied-fill: var(--color-stage-applied-fill);
+  --color-stage-screening-soft: var(--color-stage-screening-soft);
+  --color-stage-screening-text: var(--color-stage-screening-text);
+  --color-stage-screening-fill: var(--color-stage-screening-fill);
+  --color-stage-interview-soft: var(--color-stage-interview-soft);
+  --color-stage-interview-text: var(--color-stage-interview-text);
+  --color-stage-interview-fill: var(--color-stage-interview-fill);
+  --color-stage-offer-soft: var(--color-stage-offer-soft);
+  --color-stage-offer-text: var(--color-stage-offer-text);
+  --color-stage-offer-fill: var(--color-stage-offer-fill);
+  --color-stage-rejected-soft: var(--color-stage-rejected-soft);
+  --color-stage-rejected-text: var(--color-stage-rejected-text);
+  --color-stage-rejected-fill: var(--color-stage-rejected-fill);
+  --color-overlay: var(--color-overlay);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -75,11 +127,38 @@ body {
   color: var(--foreground);
 }
 
-/* Background-image dot texture used sparingly behind hero/empty-state panels. */
-.bg-grid-fade {
-  background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+/* One focus ring everywhere; components do not style their own. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Keeps what gets keyboard focus from scrolling in under the sticky header. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Loading placeholder: a soft light passes over it. */
+.skeleton {
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.06)) 50%,
+      transparent 70%
+    )
+    0 0 / 250% 100% var(--color-surface-muted);
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

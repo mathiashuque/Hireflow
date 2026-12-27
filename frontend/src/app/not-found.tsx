@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ThemeScript } from "@/components/theme/ThemeScript";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
 import { privateRouteMetadata } from "@/lib/seo/landing";
 import "./globals.css";
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="flex min-h-screen flex-col items-center justify-center gap-2 bg-canvas px-4 text-center text-text-primary">
         <h1 className="text-2xl font-semibold tracking-tight">Page not found</h1>
         <p className="max-w-sm text-sm text-text-secondary">

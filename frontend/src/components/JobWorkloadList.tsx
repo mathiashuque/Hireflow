@@ -20,7 +20,7 @@ export function JobWorkloadList({ workspaceId, workload }: { workspaceId: string
         action={
           <Link
             href={href(`/workspaces/${workspaceId}/jobs`)}
-            className="text-sm font-medium text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="text-sm font-medium text-brand hover:underline"
           >
             {dict.workspaces.viewJobs}
           </Link>
@@ -30,24 +30,24 @@ export function JobWorkloadList({ workspaceId, workload }: { workspaceId: string
   }
 
   return (
-    <motion.ul initial="hidden" animate="show" variants={staggerContainer} className="flex flex-col gap-3">
+    <motion.ul initial="hidden" animate="show" variants={staggerContainer} className="divide-y divide-border border-y border-border">
       {workload.map((job) => (
         <motion.li
           key={job.jobId}
           variants={staggerItem}
-          className="rounded-lg border border-border bg-surface p-4 transition hover:border-brand/30 hover:shadow-[var(--shadow-card-hover)]"
+          className="py-5"
         >
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <JobStatusBadge status={job.status} />
               <Link
                 href={href(`/workspaces/${workspaceId}/jobs/${job.jobId}/candidates`)}
-                className="break-words text-sm font-medium text-text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="min-w-0 font-medium break-words text-text-primary hover:text-brand"
               >
                 {job.title}
               </Link>
             </div>
-            <p className="mt-1 text-xs text-text-muted">
+            <p className="mt-1 text-sm text-text-muted">
               {dict.workspaces.updated(formatRelativeTime(job.updatedAt))} · {dict.workspaces.candidateCount(job.totalCandidates)}
             </p>
           </div>
