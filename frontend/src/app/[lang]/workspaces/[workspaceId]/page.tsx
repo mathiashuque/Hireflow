@@ -198,7 +198,7 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
         candidateCounts={overview.candidateCounts}
       />
 
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <section aria-labelledby="active-jobs-heading" className="lg:col-span-7">
           <h2 id="active-jobs-heading" className="text-lg font-semibold text-text-primary">
             {dict.workspaces.activeJobs}

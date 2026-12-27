@@ -331,7 +331,7 @@ function CandidateDetail({
         ) : null}
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start">
         <div className="flex flex-col gap-10">
           {canManage ? (
             <div>

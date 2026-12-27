@@ -184,7 +184,7 @@ function WorkspaceContent({
 
       <WorkspaceNav workspaceId={workspace.id} />
 
-      <div className={isOwner ? "grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start" : "flex flex-col gap-8"}>
+      <div className={isOwner ? "grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start" : "flex flex-col gap-8"}>
         <div>
           <h2 className="text-lg font-semibold text-text-primary">{dict.members.members}</h2>
           <div className="mt-3">
