@@ -1,35 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Each color is one light/dark pair. The system setting decides which half applies,
+ * unless the visitor picked a theme, which sets data-theme on <html> (src/lib/theme.ts).
+ */
 :root {
+  color-scheme: light dark;
+
   /* Canvas & surfaces */
-  --color-canvas: #f7f8fb;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f8;
-  --color-border: #e2e5ec;
-  --color-border-strong: #c9cedb;
+  --color-canvas: light-dark(#fafaf7, #0d1220);
+  --color-surface: light-dark(#ffffff, #151b2c);
+  --color-surface-muted: light-dark(#f1f1ec, #1d2438);
+  --color-border: light-dark(#e4e4dd, #262e44);
+  --color-border-strong: light-dark(#c9cad0, #3b4560);
 
   /* Text hierarchy */
-  --color-text-primary: #0f1420;
-  --color-text-secondary: #4b5468;
-  --color-text-muted: #8993a8;
-  --color-text-inverted: #ffffff;
+  --color-text-primary: light-dark(#14161f, #eef0f7);
+  --color-text-secondary: light-dark(#4a4f5e, #b6bdd0);
+  --color-text-muted: light-dark(#666b7a, #929bb2);
 
-  /* Brand & accent */
-  --color-brand: #4338ca;
-  --color-brand-strong: #362d9c;
-  --color-brand-soft: #eef0fd;
-  --color-accent: #4f46e5;
+  /* Brand: `brand` for text and lines, `brand-solid` for fills behind `on-brand` text */
+  --color-brand: light-dark(#4338ca, #a9a6ff);
+  --color-brand-strong: light-dark(#362d9c, #c3c1ff);
+  --color-brand-soft: light-dark(#eceafd, #25264d);
+  --color-brand-solid: light-dark(#4338ca, #5a50e0);
+  --color-brand-solid-hover: light-dark(#362d9c, #4b41cc);
+  --color-on-brand: light-dark(#ffffff, #ffffff);
 
   /* Status */
-  --color-success: #0f766e;
-  --color-success-soft: #ecfdf5;
-  --color-success-text: #047857;
-  --color-warning: #b45309;
-  --color-warning-soft: #fffbeb;
-  --color-warning-text: #92400e;
-  --color-danger: #b91c1c;
-  --color-danger-soft: #fef2f2;
-  --color-danger-text: #b91c1c;
+  --color-success-soft: light-dark(#ecfdf5, #0f2f29);
+  --color-success-text: light-dark(#047857, #5eddb0);
+  --color-warning-soft: light-dark(#fffbeb, #33270f);
+  --color-warning-text: light-dark(#92400e, #f5c25c);
+  --color-danger-soft: light-dark(#fef2f2, #3a1a22);
+  --color-danger-text: light-dark(#b91c1c, #ff9d9d);
+
+  /* Candidate stages, the same on every screen */
+  --color-stage-applied-soft: light-dark(#eceef2, #252d40);
+  --color-stage-applied-text: light-dark(#475063, #b9c2d6);
+  --color-stage-screening-soft: light-dark(#e6f4fd, #10304a);
+  --color-stage-screening-text: light-dark(#0369a1, #7cc8f8);
+  --color-stage-interview-soft: light-dark(#f6eafe, #3a1d47);
+  --color-stage-interview-text: light-dark(#86198f, #ecabf5);
+  --color-stage-offer-soft: light-dark(#e3f8ee, #0f352c);
+  --color-stage-offer-text: light-dark(#047857, #5eddb0);
+  --color-stage-rejected-soft: light-dark(#fdecef, #411c2a);
+  --color-stage-rejected-text: light-dark(#be123c, #ff9fb2);
+
+  /* Behind dialogs */
+  --color-overlay: light-dark(rgb(13 18 32 / 0.45), rgb(0 0 0 / 0.65));
 
   /* Shadows & radii */
   --shadow-card: 0 1px 2px rgba(15, 20, 32, 0.04), 0 8px 24px -12px rgba(15, 20, 32, 0.12);
@@ -48,6 +67,14 @@
   --foreground: var(--color-text-primary);
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-canvas: var(--color-canvas);
   --color-surface: var(--color-surface);
@@ -60,10 +87,26 @@
   --color-brand: var(--color-brand);
   --color-brand-strong: var(--color-brand-strong);
   --color-brand-soft: var(--color-brand-soft);
-  --color-accent: var(--color-accent);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-danger: var(--color-danger);
+  --color-brand-solid: var(--color-brand-solid);
+  --color-brand-solid-hover: var(--color-brand-solid-hover);
+  --color-on-brand: var(--color-on-brand);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-text: var(--color-success-text);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-text: var(--color-warning-text);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-text: var(--color-danger-text);
+  --color-stage-applied-soft: var(--color-stage-applied-soft);
+  --color-stage-applied-text: var(--color-stage-applied-text);
+  --color-stage-screening-soft: var(--color-stage-screening-soft);
+  --color-stage-screening-text: var(--color-stage-screening-text);
+  --color-stage-interview-soft: var(--color-stage-interview-soft);
+  --color-stage-interview-text: var(--color-stage-interview-text);
+  --color-stage-offer-soft: var(--color-stage-offer-soft);
+  --color-stage-offer-text: var(--color-stage-offer-text);
+  --color-stage-rejected-soft: var(--color-stage-rejected-soft);
+  --color-stage-rejected-text: var(--color-stage-rejected-text);
+  --color-overlay: var(--color-overlay);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
