@@ -8,13 +8,14 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { ApiUnavailableError } from "@/lib/api/client";
 import { listWorkspaces, type WorkspaceDetail, type WorkspaceSummary } from "@/lib/api/workspaces";
 import { WorkspaceCreateModal } from "@/components/WorkspaceCreateModal";
+import { WorkspaceMonogram } from "@/components/WorkspaceMonogram";
 import { AppShell } from "@/components/shell/AppShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { staggerContainer, staggerItem, hoverLift } from "@/lib/motion";
+import { staggerContainer, staggerItem } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 import { roleLabel } from "@/i18n/enumLabels";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -140,7 +141,7 @@ function WorkspacesSection({
 
   if (state.status === "unavailable" || state.status === "error") {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-surface-muted px-4 py-4">
+      <div className="flex flex-col items-start gap-3">
         <p className="text-sm text-text-secondary">
           {state.status === "unavailable" ? dict.common.apiUnavailable : dict.dashboard.loadFailed}
         </p>
@@ -181,19 +182,32 @@ function WorkspacesSection({
         initial="hidden"
         animate="show"
         variants={staggerContainer}
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className="divide-y divide-border border-y border-border"
       >
         {state.workspaces.map((workspace) => (
           <motion.li key={workspace.id} variants={staggerItem}>
-            <motion.div whileHover={hoverLift.whileHover} whileTap={hoverLift.whileTap} transition={hoverLift.transition}>
-              <Link
-                href={href(`/workspaces/${workspace.id}`)}
-                className="block rounded-lg border border-border bg-surface px-4 py-4 shadow-[var(--shadow-card)] transition hover:border-brand/40 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            <Link
+              href={href(`/workspaces/${workspace.id}`)}
+              className="group flex items-center gap-4 px-2 py-4 transition-colors hover:bg-surface-muted sm:px-3"
+            >
+              <WorkspaceMonogram name={workspace.name} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium break-words text-text-primary">{workspace.name}</span>
+                <span className="mt-0.5 block text-sm text-text-muted">{roleLabel(dict, workspace.role)}</span>
+              </span>
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+                className="shrink-0 text-text-muted transition-transform group-hover:translate-x-1"
               >
-                <p className="font-medium text-text-primary">{workspace.name}</p>
-                <p className="mt-1 text-xs uppercase tracking-wide text-text-muted">{roleLabel(dict, workspace.role)}</p>
-              </Link>
-            </motion.div>
+                <path d="m6 3.5 4.5 4.5L6 12.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
           </motion.li>
         ))}
       </motion.ul>

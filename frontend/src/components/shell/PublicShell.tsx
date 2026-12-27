@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { AuthNav } from "@/components/AuthNav";
 import { Footer } from "@/components/shell/Footer";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 type PublicShellProps = {
@@ -21,16 +22,17 @@ export function PublicShell({ children }: PublicShellProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-border">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-border bg-canvas/80 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between h-14 gap-3 px-4 sm:px-8">
           <Link
             href={href("/")}
-            className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="rounded-sm"
           >
-            <BrandMark />
+            <BrandMark compactOnMobile />
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-2">
             <LanguageSwitcher />
+            <ThemeToggle />
             <AuthNav />
           </div>
         </div>

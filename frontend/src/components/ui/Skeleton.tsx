@@ -1,5 +1,5 @@
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={`animate-pulse rounded-md bg-surface-muted ${className ?? ""}`} />;
+  return <div aria-hidden className={`skeleton rounded-md ${className ?? ""}`} />;
 }
 
 /** A readable status line paired with a decorative skeleton block, so loading state remains announced. */

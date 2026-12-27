@@ -14,7 +14,10 @@ type CandidateStageMoveControlProps = {
   labelPrefix?: string;
 };
 
-/** An explicit, keyboard-accessible stage select plus Move button — the required non-drag way to move a candidate. */
+/**
+ * The way to move a candidate without dragging: pick a stage, then confirm. The button only
+ * appears once another stage is picked.
+ */
 export function CandidateStageMoveControl({ currentStage, disabled, onMove, labelPrefix }: CandidateStageMoveControlProps) {
   const { dict } = useI18n();
   const selectId = useId();
@@ -51,7 +54,7 @@ export function CandidateStageMoveControl({ currentStage, disabled, onMove, labe
           value={target}
           onChange={(event) => setTarget(event.target.value as CandidateStage)}
           disabled={disabled || isMoving}
-          className="rounded-lg border border-border-strong bg-surface px-2 py-1 text-xs text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+          className="h-8 min-w-0 rounded-lg border border-border-strong bg-surface px-2 text-[13px] text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
         >
           {CANDIDATE_STAGES.map((stage) => (
             <option key={stage} value={stage}>
@@ -59,9 +62,11 @@ export function CandidateStageMoveControl({ currentStage, disabled, onMove, labe
             </option>
           ))}
         </select>
-        <Button size="sm" variant="primary" disabled={disabled || isMoving || isNoOp} onClick={handleMove}>
-          {isMoving ? dict.candidates.moving : dict.candidates.move}
-        </Button>
+        {isNoOp && !isMoving ? null : (
+          <Button size="sm" variant="primary" disabled={disabled || isMoving} onClick={handleMove}>
+            {isMoving ? dict.candidates.moving : dict.candidates.move}
+          </Button>
+        )}
       </div>
       <AnimatedStatus id={error}>
         <p role="alert" className="text-xs text-danger-text">

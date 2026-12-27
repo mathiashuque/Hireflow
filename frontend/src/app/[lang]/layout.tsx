@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
+import { ThemeScript } from "@/components/theme/ThemeScript";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -59,8 +60,12 @@ export async function generateMetadata(props: LayoutProps<"/[lang]">): Promise<M
 
 export function generateViewport(): Viewport {
   return {
-    themeColor: "#4338ca",
-    colorScheme: "light",
+    // The canvas color of each theme (globals.css).
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
+      { media: "(prefers-color-scheme: dark)", color: "#0d1220" },
+    ],
+    colorScheme: "light dark",
   };
 }
 
@@ -76,8 +81,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-full flex flex-col bg-canvas text-text-primary">
         <LocaleProvider locale={locale}>
           <MotionProvider>

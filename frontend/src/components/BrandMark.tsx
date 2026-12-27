@@ -1,10 +1,12 @@
 type BrandMarkProps = {
   withWordmark?: boolean;
+  /** Hides the wordmark on narrow screens, keeping it for screen readers. */
+  compactOnMobile?: boolean;
   className?: string;
 };
 
 /** Small inline SVG mark — a stylized pipeline funnel — plus the Hireflow wordmark. */
-export function BrandMark({ withWordmark = true, className }: BrandMarkProps) {
+export function BrandMark({ withWordmark = true, compactOnMobile = false, className }: BrandMarkProps) {
   return (
     <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
       <svg
@@ -21,7 +23,11 @@ export function BrandMark({ withWordmark = true, className }: BrandMarkProps) {
         />
       </svg>
       {withWordmark ? (
-        <span className="text-lg font-semibold tracking-tight text-text-primary">Hireflow</span>
+        <span
+          className={`text-lg font-semibold tracking-tight text-text-primary ${compactOnMobile ? "max-sm:sr-only" : ""}`}
+        >
+          Hireflow
+        </span>
       ) : null}
     </span>
   );

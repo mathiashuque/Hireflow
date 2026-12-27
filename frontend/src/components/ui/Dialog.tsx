@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { enterTransition, quickTransition } from "@/lib/motion";
+import { quickTransition, springTransition } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 const FOCUSABLE_SELECTOR =
@@ -107,7 +107,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-4 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay px-4 py-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -134,8 +134,8 @@ export function Dialog({ open, onClose, title, description, children, preventClo
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={enterTransition}
-            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card-hover)] outline-none"
+            transition={springTransition}
+            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-float)] outline-none"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -153,7 +153,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
                 onClick={onClose}
                 disabled={preventClose}
                 aria-label={dict.a11y.closeDialog}
-                className="shrink-0 rounded-full p-1.5 text-text-muted transition hover:bg-surface-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                className="shrink-0 rounded-lg p-1.5 text-text-muted transition hover:bg-surface-muted hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
                   <path

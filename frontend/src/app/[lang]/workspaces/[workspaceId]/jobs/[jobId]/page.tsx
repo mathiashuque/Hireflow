@@ -19,8 +19,8 @@ import { JobStatusBadge } from "@/components/JobStatusBadge";
 import { JobDetailsForm } from "@/components/JobDetailsForm";
 import { AppShell } from "@/components/shell/AppShell";
 import { Breadcrumbs } from "@/components/shell/Breadcrumbs";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { AnimatedStatus, StatusBanner } from "@/components/ui/StatusBanner";
 import { Reveal } from "@/components/motion/Reveal";
@@ -257,7 +257,7 @@ function JobDetail({
 }) {
   return (
     <Reveal className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-10">
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <AnimatedStatus id={conflictMessage}>
           <StatusBanner tone="warning" role="alert">
             {conflictMessage}
@@ -266,7 +266,7 @@ function JobDetail({
 
         <div>
           <JobStatusBadge status={job.status} />
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-text-primary">{job.title}</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance break-words text-text-primary sm:text-4xl">{job.title}</h1>
         </div>
 
         <AnimatedStatus id={statusError}>
@@ -285,7 +285,7 @@ function JobDetail({
             onSubmit={onSaveEdit}
           />
         ) : job.description ? (
-          <p className="max-w-2xl whitespace-pre-wrap text-sm text-text-secondary">{job.description}</p>
+          <p className="max-w-2xl leading-7 break-words whitespace-pre-wrap text-text-secondary">{job.description}</p>
         ) : (
           <p className="text-sm text-text-muted">{dict.jobs.noDescription}</p>
         )}
@@ -294,36 +294,36 @@ function JobDetail({
       </div>
 
       <aside className="mt-6 flex flex-col gap-4 lg:mt-0">
-        <Card className="p-4">
-          <h2 className="text-sm font-semibold text-text-primary">{dict.jobs.detailsHeading}</h2>
-          <dl className="mt-3 flex flex-col gap-2 text-xs text-text-muted">
-            <div className="flex justify-between gap-2">
-              <dt className="font-medium">{dict.jobs.created}</dt>
-              <dd>{formatDate(job.createdAt)}</dd>
+        <section>
+          <h2 className="text-lg font-semibold text-text-primary">{dict.jobs.detailsHeading}</h2>
+          <dl className="mt-3 divide-y divide-border border-y border-border text-sm text-text-muted">
+            <div className="flex justify-between gap-2 py-2.5">
+              <dt>{dict.jobs.created}</dt>
+              <dd className="text-text-primary">{formatDate(job.createdAt)}</dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="font-medium">{dict.jobs.updated}</dt>
-              <dd>{formatDate(job.updatedAt)}</dd>
+            <div className="flex justify-between gap-2 py-2.5">
+              <dt>{dict.jobs.updated}</dt>
+              <dd className="text-text-primary">{formatDate(job.updatedAt)}</dd>
             </div>
             {job.closedAt ? (
-              <div className="flex justify-between gap-2">
-                <dt className="font-medium">{dict.jobs.closed}</dt>
-                <dd>{formatDate(job.closedAt)}</dd>
+              <div className="flex justify-between gap-2 py-2.5">
+                <dt>{dict.jobs.closed}</dt>
+                <dd className="text-text-primary">{formatDate(job.closedAt)}</dd>
               </div>
             ) : null}
           </dl>
-        </Card>
+        </section>
 
         <div className="flex flex-col gap-2">
           <Link
             href={href(`/workspaces/${job.workspaceId}/jobs/${job.id}/candidates`)}
-            className="rounded-lg border border-border-strong px-3 py-1.5 text-center text-xs font-medium text-text-secondary transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className={buttonStyles({ variant: "primary" })}
           >
             {dict.jobs.candidatesLink}
           </Link>
           {canManage && !isEditing ? (
             <>
-              <Button size="sm" onClick={onEdit}>
+              <Button onClick={onEdit}>
                 {dict.jobs.editJob}
               </Button>
               <StatusActions status={job.status} disabled={isChangingStatus} onChange={onStatusChange} dict={dict} />
@@ -348,7 +348,7 @@ function StatusActions({
 }) {
   if (status === "Draft") {
     return (
-      <Button variant="primary" size="sm" disabled={disabled} onClick={() => onChange("Open")}>
+      <Button disabled={disabled} onClick={() => onChange("Open")}>
         {dict.jobs.openAction}
       </Button>
     );
@@ -356,14 +356,14 @@ function StatusActions({
 
   if (status === "Open") {
     return (
-      <Button variant="danger" size="sm" disabled={disabled} onClick={() => onChange("Closed")}>
+      <Button variant="danger" disabled={disabled} onClick={() => onChange("Closed")}>
         {dict.jobs.closeAction}
       </Button>
     );
   }
 
   return (
-    <Button size="sm" disabled={disabled} onClick={() => onChange("Open")}>
+    <Button disabled={disabled} onClick={() => onChange("Open")}>
       {dict.jobs.reopenAction}
     </Button>
   );

@@ -68,10 +68,15 @@ function readCookie(name: string): string | null {
  * issuance, so a token minted before login/logout no longer validates afterward.
  */
 async function primeCsrfToken(): Promise<string> {
-  const response = await fetch(`${getApiBaseUrl()}/api/auth/csrf`, {
-    method: "GET",
-    credentials: "include",
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/auth/csrf`, {
+      method: "GET",
+      credentials: "include",
+    });
+  } catch {
+    throw new ApiUnavailableError();
+  }
 
   if (!response.ok) {
     throw new ApiUnavailableError();

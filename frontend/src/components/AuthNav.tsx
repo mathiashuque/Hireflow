@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { tapScale } from "@/lib/motion";
+import { Button } from "@/components/ui/Button";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 export function AuthNav() {
@@ -16,40 +16,25 @@ export function AuthNav() {
 
   if (status === "authenticated" && user) {
     return (
-      <div className="flex items-center gap-2.5">
-        <Link
-          href={href("/dashboard")}
-          className="rounded-full border border-border-strong px-3.5 py-1.5 text-xs font-medium text-text-secondary transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
+      <>
+        <Button variant="ghost" size="sm" onClick={() => void logout()}>
+          {dict.nav.logout}
+        </Button>
+        <Link href={href("/dashboard")} className={buttonStyles({ size: "sm" })}>
           {dict.nav.dashboard}
         </Link>
-        <motion.button
-          type="button"
-          whileTap={tapScale.whileTap}
-          transition={tapScale.transition}
-          onClick={() => void logout()}
-          className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
-          {dict.nav.logout}
-        </motion.button>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="flex items-center gap-2.5">
-      <Link
-        href={href("/login")}
-        className="rounded-full border border-border-strong px-3.5 py-1.5 text-xs font-medium text-text-secondary transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-      >
+    <>
+      <Link href={href("/login")} className={buttonStyles({ variant: "ghost", size: "sm" })}>
         {dict.nav.login}
       </Link>
-      <Link
-        href={href("/register")}
-        className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-      >
+      <Link href={href("/register")} className={`${buttonStyles({ variant: "primary", size: "sm" })} max-[359px]:hidden`}>
         {dict.nav.signup}
       </Link>
-    </div>
+    </>
   );
 }

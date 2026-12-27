@@ -33,20 +33,24 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <label className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-      <span className="sr-only">{dict.nav.languageSwitcherLabel}</span>
+    <span className="relative inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-[13px] font-medium text-text-secondary transition-colors hover:bg-surface-muted hover:text-text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+      <span aria-hidden>{locale.toUpperCase()}</span>
+      <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+        <path d="M3 4.5 6 7.5l3-3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {/* The real control lies invisibly over the short code, so the header stays narrow. */}
       <select
         value={locale}
         onChange={handleChange}
         aria-label={dict.nav.languageSwitcherLabel}
-        className="rounded-full border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-text-secondary outline-none transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="absolute inset-0 w-full cursor-pointer opacity-0"
       >
         {locales.map((option) => (
-          <option key={option} value={option}>
+          <option key={option} value={option} className="bg-surface text-text-primary">
             {option === "en" ? dict.nav.languageEnglish : dict.nav.languageSpanish}
           </option>
         ))}
       </select>
-    </label>
+    </span>
   );
 }

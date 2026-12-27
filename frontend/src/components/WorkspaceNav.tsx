@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
+import { tabTransition } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 import { stripLocale } from "@/i18n/routing";
 
@@ -39,14 +40,14 @@ function Tab({ href, label, active }: { href: string; label: string; active: boo
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="relative px-3 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="relative px-3 py-2 text-sm font-medium transition"
     >
       <span className={active ? "text-text-primary" : "text-text-muted hover:text-text-secondary"}>{label}</span>
       {active ? (
         <motion.span
           layoutId="workspace-nav-indicator"
           className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-text-primary"
-          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+          transition={tabTransition}
         />
       ) : null}
     </Link>

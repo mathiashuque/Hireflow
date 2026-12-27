@@ -321,7 +321,7 @@ timeouts:
   PostgreSQL applies every migration and exercises the readiness health check),
   then `dotnet ef migrations has-pending-model-changes` to fail the build if an
   entity/mapping change wasn't captured in a migration.
-- **Frontend** — `npm ci`, lint, build.
+- **Frontend** — `npm ci`, lint, unit tests, build.
 - **Docker build validation** — builds both the API and frontend production
   images to prove they still build; never pushes an image and requires no
   registry credentials.
