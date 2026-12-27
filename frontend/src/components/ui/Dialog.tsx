@@ -135,7 +135,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={enterTransition}
-            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card-hover)] outline-none"
+            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-float)] outline-none shadow-[var(--shadow-card-hover)]"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -153,7 +153,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
                 onClick={onClose}
                 disabled={preventClose}
                 aria-label={dict.a11y.closeDialog}
-                className="shrink-0 rounded-full p-1.5 text-text-muted transition hover:bg-surface-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                className="shrink-0 rounded-lg p-1.5 text-text-muted transition hover:bg-surface-muted hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
                   <path

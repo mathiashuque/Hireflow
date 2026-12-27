@@ -65,7 +65,7 @@ export function JobDetailsForm({
           disabled={isSubmitting}
           aria-invalid={titleError ? true : undefined}
           aria-describedby={titleError ? "jobTitle-error" : undefined}
-          className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+          className="rounded-lg border border-border-strong bg-surface h-10 px-3 text-sm text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
         />
         {titleError ? (
           <p id="jobTitle-error" role="alert" className="text-sm text-danger-text">
@@ -84,7 +84,7 @@ export function JobDetailsForm({
           onChange={(event) => setDescription(event.target.value)}
           disabled={isSubmitting}
           rows={6}
-          className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+          className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
         />
       </div>
 

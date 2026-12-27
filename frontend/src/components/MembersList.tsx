@@ -99,7 +99,7 @@ export function MembersList({ workspaceId, members, currentUserId, canManage, on
                     disabled={isPending || isLastOwner}
                     onChange={(event) => void handleRoleChange(member.userId, event.target.value as WorkspaceRole)}
                     title={isLastOwner ? dict.members.lastOwnerTitle : undefined}
-                    className="rounded-lg border border-border-strong bg-surface px-2 py-1 text-xs text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+                    className="rounded-lg border border-border-strong h-8 min-w-0 bg-surface px-2 text-[13px] text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
                   >
                     {ROLES.map((role) => (
                       <option key={role} value={role}>

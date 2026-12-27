@@ -39,7 +39,7 @@ function Tab({ href, label, active }: { href: string; label: string; active: boo
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="relative px-3 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="relative px-3 py-2 text-sm font-medium transition"
     >
       <span className={active ? "text-text-primary" : "text-text-muted hover:text-text-secondary"}>{label}</span>
       {active ? (

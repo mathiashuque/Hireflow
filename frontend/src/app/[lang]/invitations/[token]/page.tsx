@@ -77,7 +77,7 @@ export default function InvitationAcceptPage(props: PageProps<"/[lang]/invitatio
   return (
     <PublicShell>
       <div className="flex flex-1 items-center justify-center py-16">
-        <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 text-center shadow-[var(--shadow-card)]">
+        <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 text-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={state.status}
@@ -148,7 +148,7 @@ function WorkspaceLink({ workspaceId, label }: { workspaceId: string; label: str
   return (
     <Link
       href={href(`/workspaces/${workspaceId}`)}
-      className="mt-4 inline-flex items-center justify-center rounded-lg bg-brand-solid px-4 py-2 text-sm font-medium text-on-brand transition hover:bg-brand-solid-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="mt-4 inline-flex items-center justify-center rounded-lg bg-brand-solid px-4 py-2 text-sm font-medium text-on-brand transition hover:bg-brand-solid-hover"
     >
       {label}
     </Link>

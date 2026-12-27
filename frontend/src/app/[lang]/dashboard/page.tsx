@@ -188,7 +188,7 @@ function WorkspacesSection({
             <motion.div whileHover={hoverLift.whileHover} whileTap={hoverLift.whileTap} transition={hoverLift.transition}>
               <Link
                 href={href(`/workspaces/${workspace.id}`)}
-                className="block rounded-lg border border-border bg-surface px-4 py-4 shadow-[var(--shadow-card)] transition hover:border-brand/40 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="block rounded-lg border border-border bg-surface px-4 py-4 transition hover:border-brand/40"
               >
                 <p className="font-medium text-text-primary">{workspace.name}</p>
                 <p className="mt-1 text-xs uppercase tracking-wide text-text-muted">{roleLabel(dict, workspace.role)}</p>

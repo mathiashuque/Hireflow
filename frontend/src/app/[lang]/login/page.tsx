@@ -13,7 +13,7 @@ export default function LoginPage() {
     <PublicShell>
       <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <Reveal className="flex flex-col items-center">
-          <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-8 shadow-[var(--shadow-card)]">
+          <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-8">
             <div className="text-center">
               <h1 className="text-2xl font-semibold tracking-tight text-text-primary">{dict.auth.loginTitle}</h1>
               <p className="mt-2 text-sm text-text-secondary">{dict.auth.loginSubtitle}</p>

@@ -6,7 +6,7 @@ import { FooterAuthLink } from "@/components/shell/FooterAuthLink";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 const LINK_CLASS =
-  "rounded-sm font-medium text-text-secondary transition hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "rounded-sm font-medium text-text-secondary transition hover:text-brand";
 
 type FooterProps = {
   variant: "public" | "app";
@@ -17,7 +17,7 @@ export function Footer({ variant }: FooterProps) {
   const { dict, href } = useI18n();
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center gap-2">
           <BrandMark withWordmark={false} />

@@ -281,7 +281,7 @@ function BoardContent({
                   >
                     <Link
                       href={href(`/workspaces/${workspace.id}/candidates/${candidate.id}`)}
-                      className="text-sm font-medium text-text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="text-sm font-medium text-text-primary hover:underline"
                     >
                       {candidate.name}
                     </Link>

@@ -51,7 +51,7 @@ export function CandidateStageMoveControl({ currentStage, disabled, onMove, labe
           value={target}
           onChange={(event) => setTarget(event.target.value as CandidateStage)}
           disabled={disabled || isMoving}
-          className="rounded-lg border border-border-strong bg-surface px-2 py-1 text-xs text-text-primary outline-none transition focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-soft disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+          className="rounded-lg border border-border-strong h-8 min-w-0 bg-surface px-2 text-[13px] text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
         >
           {CANDIDATE_STAGES.map((stage) => (
             <option key={stage} value={stage}>

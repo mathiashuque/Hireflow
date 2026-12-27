@@ -317,7 +317,7 @@ function JobDetail({
         <div className="flex flex-col gap-2">
           <Link
             href={href(`/workspaces/${job.workspaceId}/jobs/${job.id}/candidates`)}
-            className="rounded-lg border border-border-strong px-3 py-1.5 text-center text-xs font-medium text-text-secondary transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="rounded-lg border border-border-strong px-3 py-1.5 text-center text-xs font-medium text-text-secondary transition hover:bg-surface-muted"
           >
             {dict.jobs.candidatesLink}
           </Link>

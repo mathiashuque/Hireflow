@@ -34,7 +34,7 @@ export function HomeClient() {
               <motion.li
                 key={feature.title}
                 variants={staggerItem}
-                className="rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-card)]"
+                className="rounded-lg border border-border bg-surface p-4"
               >
                 <p className="font-medium text-text-primary">{feature.title}</p>
                 <p className="mt-1 text-text-secondary">{feature.description}</p>

@@ -187,7 +187,7 @@ function JobsContent({
               type="button"
               onClick={() => onFilterChange(option)}
               aria-pressed={filter === option}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
                 filter === option ? "bg-text-primary text-canvas" : "bg-surface-muted text-text-secondary hover:bg-border"
               }`}
             >
@@ -229,7 +229,7 @@ function JobsContent({
                 <motion.li key={job.id} variants={staggerItem}>
                   <Link
                     href={href(`/workspaces/${workspace.id}/jobs/${job.id}`)}
-                    className="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                    className="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-surface-muted"
                   >
                     <div>
                       <p className="text-sm font-medium text-text-primary">{job.title}</p>

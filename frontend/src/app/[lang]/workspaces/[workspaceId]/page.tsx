@@ -183,7 +183,7 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
 
         <Link
           href={href(`/workspaces/${overview.workspaceId}/jobs`)}
-          className="inline-flex items-center justify-center rounded-lg border border-border-strong px-3.5 py-1.5 text-sm font-medium text-text-secondary transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex items-center justify-center rounded-lg border border-border-strong px-3.5 py-1.5 text-sm font-medium text-text-secondary transition hover:bg-surface-muted"
         >
           {dict.workspaces.viewJobs}
         </Link>

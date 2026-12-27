@@ -9,14 +9,14 @@ type PageHeaderProps = {
 export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div>
+      <div className="min-w-0">
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{eyebrow}</p>
+          <p className="text-sm text-text-muted">{eyebrow}</p>
         ) : null}
-        <h1 className={`text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl ${eyebrow ? "mt-1" : ""}`}>
+        <h1 className={`text-3xl font-semibold tracking-tight text-balance break-words text-text-primary sm:text-4xl ${eyebrow ? "mt-1" : ""}`}>
           {title}
         </h1>
-        {description ? <p className="mt-1.5 text-sm text-text-secondary">{description}</p> : null}
+        {description ? <p className="mt-2 text-text-secondary">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

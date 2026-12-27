@@ -104,7 +104,7 @@ function describe(
   const jobLink = entry.jobId ? (
     <Link
       href={href(`/workspaces/${workspaceId}/jobs/${entry.jobId}/candidates`)}
-      className="font-medium text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="font-medium text-brand hover:underline"
     >
       {entry.jobTitle}
     </Link>
@@ -113,7 +113,7 @@ function describe(
   const candidateLink = entry.candidateId ? (
     <Link
       href={href(`/workspaces/${workspaceId}/candidates/${entry.candidateId}`)}
-      className="font-medium text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="font-medium text-brand hover:underline"
     >
       {entry.candidateName}
     </Link>
