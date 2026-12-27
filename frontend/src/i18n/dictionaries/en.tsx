@@ -37,7 +37,6 @@ export const en = {
     signup: "Sign up",
     footerTagline: "Hireflow — a focused hiring tracker for modern teams.",
     footerCredit: "Built by",
-    footerCreditHook: "Your next hire?",
     footerLabel: "Footer",
     breadcrumbLabel: "Breadcrumb",
     workspaceNavLabel: "Workspace",

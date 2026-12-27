@@ -37,7 +37,6 @@ export const es: Dictionary = {
     signup: "Crear cuenta",
     footerTagline: "Hireflow — un rastreador de contrataciones simple para equipos modernos.",
     footerCredit: "Hecho por",
-    footerCreditHook: "¿Tu próxima contratación?",
     footerLabel: "Pie de página",
     breadcrumbLabel: "Ruta de navegación",
     workspaceNavLabel: "Espacio de trabajo",

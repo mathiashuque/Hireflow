@@ -28,7 +28,6 @@ export function FooterCredit() {
       <span>
         {dict.nav.footerCredit} <span className="font-semibold text-text-primary group-hover:text-brand">mathiashuque.dev</span>
       </span>
-      <span className="text-text-muted">{dict.nav.footerCreditHook}</span>
     </a>
   );
 }
