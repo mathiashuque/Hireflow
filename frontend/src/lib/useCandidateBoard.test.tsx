@@ -28,7 +28,7 @@ const b = candidate("b");
 
 function setup(candidates: Candidate[] = [a, b]) {
   const onSaved = vi.fn();
-  const onStale = vi.fn();
+  const onStale = vi.fn(async () => true);
   const hook = renderHook(
     (props: { candidates: Candidate[] }) =>
       useCandidateBoard({ workspaceId: "w1", candidates: props.candidates, onSaved, onStale }),
@@ -108,6 +108,14 @@ describe("a move", () => {
 });
 
 describe("a move that fails", () => {
+  it("does not claim the board was refreshed when the reload failed", async () => {
+    request.mockRejectedValue(new ApiError(409, "x", { code: "stale_version" }));
+    const { result, onStale } = setup();
+    onStale.mockResolvedValue(false);
+    await act(async () => void (await result.current.move(a, "Offer")));
+    expect(result.current.notice).toEqual({ tone: "warning", text: en.jobs.moveNoticeNotRefreshed(a.name) });
+  });
+
   it.each([
     ["unreachable API", new ApiUnavailableError(), en.common.apiUnavailable, "danger", false],
     ["no permission", new ApiError(403, "x"), en.jobs.movePermissionDenied, "danger", false],

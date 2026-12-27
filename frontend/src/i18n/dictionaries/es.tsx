@@ -230,6 +230,7 @@ export const es: Dictionary = {
     moveFailed: "Ocurrió un error al mover a este candidato. Inténtalo de nuevo.",
     moveAnnouncement: (name: string, stage: string) => `${name} pasó a ${stage}.`,
     moveNotice: (name: string) => `${name} fue modificado por alguien más. El tablero se actualizó.`,
+    moveNoticeNotRefreshed: (name: string) => `${name} fue modificado por alguien más. Recarga la página para ver el tablero actualizado.`,
   },
   candidates: {
     loadingCandidates: "Cargando candidatos…",

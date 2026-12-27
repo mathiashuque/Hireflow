@@ -22,8 +22,8 @@ type CandidateBoardArgs = {
   candidates: Candidate[];
   /** Replace this candidate in the server data; it carries the version the next move needs. */
   onSaved: (candidate: Candidate) => void;
-  /** The server data is out of date: reload it. */
-  onStale: () => void;
+  /** The server data is out of date: reload it, and say whether that worked. */
+  onStale: () => Promise<boolean>;
 };
 
 /**
@@ -66,11 +66,12 @@ export function useCandidateBoard({ workspaceId, candidates, onSaved, onStale }:
       } catch (error) {
         settle();
         if (isConcurrencyConflict(error)) {
-          setNotice({ tone: "warning", text: dict.jobs.moveNotice(candidate.name) });
-          onStale();
+          const refreshed = await onStale();
+          const text = refreshed ? dict.jobs.moveNotice : dict.jobs.moveNoticeNotRefreshed;
+          setNotice({ tone: "warning", text: text(candidate.name) });
         } else if (isNoOpStageConflict(error)) {
           setNotice({ tone: "warning", text: dict.jobs.moveCandidateAlreadyInStage });
-          onStale();
+          void onStale();
         } else if (error instanceof ApiUnavailableError) {
           setNotice({ tone: "danger", text: dict.common.apiUnavailable });
         } else if (error instanceof ApiError && error.status === 403) {

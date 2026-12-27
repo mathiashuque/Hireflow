@@ -236,6 +236,7 @@ export const en = {
     moveFailed: "Something went wrong moving this candidate. Please try again.",
     moveAnnouncement: (name: string, stage: string) => `${name} moved to ${stage}.`,
     moveNotice: (name: string) => `${name} was changed by someone else. The board has been refreshed.`,
+    moveNoticeNotRefreshed: (name: string) => `${name} was changed by someone else. Reload the page to see the latest board.`,
   },
   candidates: {
     loadingCandidates: "Loading candidates…",

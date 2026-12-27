@@ -47,7 +47,8 @@ slides, scales or loops.
 
 ## Candidate board
 
-- Owners and recruiters can drag a card to another column with a mouse or pen.
+- Owners and recruiters can drag a card to another column with a mouse or pen, in a
+  window at least 1024 px wide.
   Touch, keyboard and screen reader users move candidates with the dropdown on
   each card. Interviewers see a read-only board.
 - A moved card changes column at once. If the save fails, only that card goes

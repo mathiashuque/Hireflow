@@ -22,7 +22,7 @@ function Harness({ canManage }: { canManage: boolean }) {
       candidates={candidates}
       canManage={canManage}
       onSaved={(saved) => setCandidates((list) => list.map((c) => (c.id === saved.id ? saved : c)))}
-      onStale={() => {}}
+      onStale={async () => true}
     />
   );
 }

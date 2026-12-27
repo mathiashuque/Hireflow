@@ -40,3 +40,19 @@ export function mergeFresh(previous: Candidate[], next: Candidate[]): Candidate[
     return current && Date.parse(current.updatedAt) > Date.parse(candidate.updatedAt) ? current : candidate;
   });
 }
+
+type Reloadable = { status: string; candidates?: Candidate[] };
+
+/**
+ * The page state after a background reload: a failed one keeps the loaded board on screen,
+ * and a slow one never brings back a stage that a later save has already changed.
+ */
+export function applyReload<S extends Reloadable>(current: S, next: S): S {
+  if (current.status !== "ready") {
+    return next;
+  }
+  if (next.status === "ready") {
+    return { ...next, candidates: mergeFresh(current.candidates ?? [], next.candidates ?? []) };
+  }
+  return next.status === "not-found" ? next : current;
+}

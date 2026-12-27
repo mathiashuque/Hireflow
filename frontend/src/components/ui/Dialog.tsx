@@ -135,7 +135,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={springTransition}
-            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-float)] outline-none shadow-[var(--shadow-card-hover)]"
+            className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-float)] outline-none"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

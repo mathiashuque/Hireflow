@@ -8,7 +8,7 @@ import { ApiUnavailableError } from "@/lib/api/client";
 import { getJob, type JobOpening } from "@/lib/api/jobs";
 import { getWorkspace, type WorkspaceDetail } from "@/lib/api/workspaces";
 import { listCandidates, type Candidate } from "@/lib/api/candidates";
-import { mergeFresh, replaceSaved } from "@/lib/board";
+import { applyReload, replaceSaved } from "@/lib/board";
 import { JobStatusBadge } from "@/components/JobStatusBadge";
 import { AddCandidateModal } from "@/components/AddCandidateModal";
 import { CandidateBoard } from "@/components/board/CandidateBoard";
@@ -58,20 +58,11 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
     }
   }, [workspaceId, jobId]);
 
-  // Keeps a loaded board on screen when a background reload fails, and never lets a slow
-  // reload bring back a stage that a later save has already changed.
-  const refresh = useCallback(() => {
-    void fetchState().then((next) =>
-      setState((current) => {
-        if (current.status !== "ready") {
-          return next;
-        }
-        if (next.status === "ready") {
-          return { ...next, candidates: mergeFresh(current.candidates, next.candidates) };
-        }
-        return next.status === "not-found" ? next : current;
-      }),
-    );
+  /** Reloads behind the board; `false` when the screen could not be brought up to date. */
+  const refresh = useCallback(async () => {
+    const next = await fetchState();
+    setState((current) => applyReload(current, next));
+    return next.status === "ready";
   }, [fetchState]);
 
   const replaceCandidate = useCallback((saved: Candidate) => {
@@ -84,7 +75,7 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
 
   const retry = useCallback(() => {
     setState({ status: "loading" });
-    refresh();
+    void refresh();
   }, [refresh]);
 
   useEffect(() => {
@@ -150,7 +141,7 @@ export default function JobCandidatesPage(props: PageProps<"/[lang]/workspaces/[
           onClose={() => setShowAddModal(false)}
           onAdded={() => {
             setShowAddModal(false);
-            refresh();
+            void refresh();
           }}
         />
       ) : null}
@@ -169,7 +160,7 @@ function BoardContent({
   onRetry: () => void;
   onAddClick: () => void;
   onSaved: (candidate: Candidate) => void;
-  onStale: () => void;
+  onStale: () => Promise<boolean>;
 }) {
   const { dict, href } = useI18n();
 

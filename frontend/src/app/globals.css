@@ -135,6 +135,11 @@ body {
   }
 }
 
+/* Keeps what gets keyboard focus from scrolling in under the sticky header. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 /* Loading placeholder: a soft light passes over it. */
 .skeleton {
   background: linear-gradient(

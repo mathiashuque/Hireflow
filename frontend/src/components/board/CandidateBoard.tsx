@@ -19,7 +19,7 @@ type CandidateBoardProps = {
   candidates: Candidate[];
   canManage: boolean;
   onSaved: (candidate: Candidate) => void;
-  onStale: () => void;
+  onStale: () => Promise<boolean>;
 };
 
 /** The hiring board. Cards move by dragging, or with the dropdown on touch and keyboard. */

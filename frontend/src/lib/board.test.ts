@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { candidate } from "@/test/candidates";
-import { mergeFresh, overlayPending, replaceSaved, stageAtPoint, type StageRect } from "./board";
+import { applyReload, mergeFresh, overlayPending, replaceSaved, stageAtPoint, type StageRect } from "./board";
 
 describe("overlayPending", () => {
   it("shows pending candidates in their new stage and leaves the rest alone", () => {
@@ -56,5 +56,31 @@ describe("mergeFresh", () => {
   it("otherwise takes the reload, including added and removed candidates", () => {
     const next = [candidate("a", { version: "v2", updatedAt: "2026-01-03T00:00:00Z" }), candidate("c")];
     expect(mergeFresh([candidate("a"), candidate("b")], next)).toEqual(next);
+  });
+});
+
+describe("applying a reload", () => {
+  type State = { status: "loading" | "error" | "not-found" | "ready"; candidates?: ReturnType<typeof candidate>[] };
+  const ready = (candidates: ReturnType<typeof candidate>[]): State => ({ status: "ready", candidates });
+  const failed: State = { status: "error" };
+  const gone: State = { status: "not-found" };
+
+  it("keeps a loaded board when the reload fails", () => {
+    const current = ready([candidate("a")]);
+    expect(applyReload(current, failed)).toBe(current);
+  });
+
+  it("shows that the board is gone", () => {
+    expect(applyReload(ready([candidate("a")]), gone)).toBe(gone);
+  });
+
+  it("takes any result while nothing is loaded", () => {
+    expect(applyReload<State>({ status: "loading" }, failed)).toBe(failed);
+  });
+
+  it("does not bring back an older stage", () => {
+    const saved = candidate("a", { stage: "Offer", updatedAt: "2026-02-01T00:00:00Z" });
+    const stale = candidate("a", { updatedAt: "2026-01-01T00:00:00Z" });
+    expect(applyReload(ready([saved]), ready([stale]))).toEqual(ready([saved]));
   });
 });
