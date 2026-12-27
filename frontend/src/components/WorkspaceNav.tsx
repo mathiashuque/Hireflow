@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
+import { tabTransition } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 import { stripLocale } from "@/i18n/routing";
 
@@ -46,7 +47,7 @@ function Tab({ href, label, active }: { href: string; label: string; active: boo
         <motion.span
           layoutId="workspace-nav-indicator"
           className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-text-primary"
-          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+          transition={tabTransition}
         />
       ) : null}
     </Link>

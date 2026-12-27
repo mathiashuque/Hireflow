@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { enterTransition, quickTransition } from "@/lib/motion";
+import { quickTransition, springTransition } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 const FOCUSABLE_SELECTOR =
@@ -134,7 +134,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={enterTransition}
+            transition={springTransition}
             className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-float)] outline-none shadow-[var(--shadow-card-hover)]"
           >
             <div className="flex items-start justify-between gap-4">

@@ -1,7 +1,9 @@
 "use client";
 
+import { motion } from "motion/react";
 import { CANDIDATE_STAGES, type CandidateStage } from "@/lib/api/candidates";
 import type { CandidateStageCounts } from "@/lib/api/overview";
+import { growTransition } from "@/lib/motion";
 import { STAGE_STYLES } from "@/lib/stageStyles";
 import { candidateStageLabel } from "@/i18n/enumLabels";
 import { useI18n } from "@/i18n/LocaleProvider";
@@ -46,13 +48,22 @@ export function CandidatePipelineBar({ total, counts, size = "md" }: CandidatePi
     <div>
       <div aria-hidden="true" className={`flex w-full overflow-hidden rounded-full bg-surface-muted ${barHeight}`}>
         {total > 0
-          ? meta.map((item) => {
+          ? meta.map((item, index) => {
               const value = counts[item.key];
               if (value <= 0) {
                 return null;
               }
               const width = (value / total) * 100;
-              return <div key={item.key} className={item.fill} style={{ width: `${width}%` }} />;
+              return (
+                <motion.div
+                  key={item.key}
+                  className={`origin-left ${item.fill}`}
+                  style={{ width: `${width}%` }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={growTransition(index)}
+                />
+              );
             })
           : null}
       </div>

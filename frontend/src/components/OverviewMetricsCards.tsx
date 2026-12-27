@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import type { CandidateStageCounts, JobCounts } from "@/lib/api/overview";
 import { staggerContainer, staggerItem } from "@/lib/motion";
+import { CountUp } from "@/components/motion/CountUp";
 import { Card } from "@/components/ui/Card";
 import { CandidatePipelineBar } from "@/components/CandidatePipelineBar";
 import { useI18n } from "@/i18n/LocaleProvider";
@@ -48,7 +49,7 @@ export function OverviewMetricsCards({
                 {kpi.label}
               </dt>
               <dd className="mt-1.5 text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-                {kpi.key === "total" ? totalCandidates : jobCounts[kpi.key]}
+                <CountUp value={kpi.key === "total" ? totalCandidates : jobCounts[kpi.key]} />
               </dd>
             </motion.div>
           ))}

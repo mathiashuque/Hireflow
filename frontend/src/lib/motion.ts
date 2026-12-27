@@ -20,6 +20,19 @@ export const enterTransition: Transition = {
   ease: EASE,
 };
 
+/** Numbers counting up to their value. */
+export const countTransition = { duration: 0.6, ease: EASE };
+
+/** Shared underline gliding between tabs. */
+export const tabTransition: Transition = { type: "spring", stiffness: 500, damping: 40 };
+
+/** Pipeline bar segment number `index`, growing from its left edge. */
+export const growTransition = (index: number): Transition => ({
+  duration: 0.5,
+  ease: EASE,
+  delay: index * 0.06,
+});
+
 /** Gentle entrance for hero/section content. */
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 10 },
