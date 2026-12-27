@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { tapScale } from "@/lib/motion";
 import { useI18n } from "@/i18n/LocaleProvider";
 
@@ -25,6 +26,7 @@ export function AppHeader() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
+          <ThemeToggle />
           {user ? (
             <span className="hidden text-sm text-text-secondary sm:inline">{user.displayName}</span>
           ) : null}

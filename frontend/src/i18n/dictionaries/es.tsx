@@ -42,6 +42,8 @@ export const es: Dictionary = {
     workspaceOverview: "Resumen",
     workspaceJobs: "Puestos",
     workspaceMembers: "Miembros",
+    switchToDark: "Cambiar a tema oscuro",
+    switchToLight: "Cambiar a tema claro",
     languageSwitcherLabel: "Idioma",
     languageEnglish: "English",
     languageSpanish: "Español",

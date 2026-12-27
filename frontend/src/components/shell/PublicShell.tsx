@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { AuthNav } from "@/components/AuthNav";
 import { Footer } from "@/components/shell/Footer";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useI18n } from "@/i18n/LocaleProvider";
 
 type PublicShellProps = {
@@ -31,6 +32,7 @@ export function PublicShell({ children }: PublicShellProps) {
           </Link>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
+            <ThemeToggle />
             <AuthNav />
           </div>
         </div>

@@ -42,6 +42,8 @@ export const en = {
     workspaceOverview: "Overview",
     workspaceJobs: "Jobs",
     workspaceMembers: "Members",
+    switchToDark: "Switch to dark theme",
+    switchToLight: "Switch to light theme",
     languageSwitcherLabel: "Language",
     languageEnglish: "English",
     languageSpanish: "Español",
