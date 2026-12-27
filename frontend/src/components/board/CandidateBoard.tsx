@@ -63,13 +63,16 @@ export function CandidateBoard({ workspaceId, candidates, canManage, onSaved, on
       <p role="status" className="sr-only">
         {board.announcement}
       </p>
-      <AnimatedStatus id={board.notice?.text ?? null}>
-        {board.notice ? (
-          <StatusBanner tone={board.notice.tone} role="alert">
-            {board.notice.text}
-          </StatusBanner>
-        ) : null}
-      </AnimatedStatus>
+      {/* Stays in view below the header when the moved card is far down the board. */}
+      <div className="sticky top-16 z-20 empty:hidden">
+        <AnimatedStatus id={board.notice?.text ?? null}>
+          {board.notice ? (
+            <StatusBanner tone={board.notice.tone} role="alert">
+              {board.notice.text}
+            </StatusBanner>
+          ) : null}
+        </AnimatedStatus>
+      </div>
 
       <LayoutGroup>
         <div

@@ -37,13 +37,19 @@ export function BoardCard({ candidate, canManage, draggable, isSaving, onDrag, o
         wasDragged.current = true;
       }}
       onDrag={onDrag}
-      onDragEnd={onDragEnd}
+      onDragEnd={(event) => {
+        onDragEnd(event);
+        // That click arrives with the release, so later ones are real.
+        setTimeout(() => {
+          wasDragged.current = false;
+        });
+      }}
       onPointerDownCapture={() => {
         wasDragged.current = false;
       }}
-      // The click that ends a drag must not open the candidate.
+      // The click that ends a drag must not open the candidate. Keyboard clicks have no detail count.
       onClickCapture={(event) => {
-        if (wasDragged.current) {
+        if (wasDragged.current && event.detail > 0) {
           event.preventDefault();
           event.stopPropagation();
         }

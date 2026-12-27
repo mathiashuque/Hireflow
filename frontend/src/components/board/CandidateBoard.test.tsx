@@ -94,6 +94,39 @@ describe("dragging", () => {
   });
 });
 
+describe("clicks after a drag that moved nothing", () => {
+  function pickScreening() {
+    const from = within(card("Candidate a"));
+    fireEvent.change(from.getByRole("combobox"), { target: { value: "Screening" } });
+    return from.getByRole("button", { name: "Move" });
+  }
+
+  it.each([
+    ["keyboard", 0],
+    ["assistive technology", 1],
+  ])("still work from %s", async (_, detail) => {
+    renderApp(<Harness canManage />);
+    await drag(card("Candidate a"), 110);
+    fireEvent.click(pickScreening(), { detail });
+    await frames();
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignore the click the browser sends for the drag itself", async () => {
+    renderApp(<Harness canManage />);
+    const button = pickScreening();
+    const at = (x: number) => ({ clientX: x, clientY: 50, button: 0, isPrimary: true, pointerId: 1, buttons: 1 });
+    fireEvent.pointerDown(card("Candidate a"), at(50));
+    await frames();
+    fireEvent.pointerMove(window, at(70));
+    await frames();
+    fireEvent.pointerUp(window, at(110));
+    fireEvent.click(button, { detail: 1 });
+    await frames();
+    expect(request).not.toHaveBeenCalled();
+  });
+});
+
 describe("moving with the dropdown", () => {
   it("keeps focus on the card and announces the move", async () => {
     renderApp(<Harness canManage />);
