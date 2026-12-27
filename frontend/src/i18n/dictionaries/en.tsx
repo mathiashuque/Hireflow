@@ -56,6 +56,8 @@ export const en = {
       "Hireflow gives teams one secure workspace to organize openings, candidates, interviews, and the decisions behind every hire.",
     previewJobTitle: "Senior Product Designer",
     previewJobStatus: "Open",
+    pauseDemo: "Pause animation",
+    playDemo: "Play animation",
     features: [
       {
         title: "Isolated team workspaces",
@@ -90,13 +92,6 @@ export const en = {
     registerCta: "Create account",
     registerPending: "Creating account…",
     registerHasAccount: "Already have an account?",
-    sidebarEyebrow: "Hiring, without the clutter",
-    loginSidebarHeading: "Keep every candidate moving forward.",
-    loginSidebarBody:
-      "One secure workspace for your team's job openings, candidate pipelines, and hiring decisions.",
-    registerSidebarHeading: "Bring your team into one shared pipeline.",
-    registerSidebarBody:
-      "Create a workspace, invite your team, and start tracking every job opening and candidate from one place.",
     fieldEmail: "Email",
     fieldPassword: "Password",
     fieldDisplayName: "Display name",

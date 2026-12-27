@@ -56,6 +56,8 @@ export const es: Dictionary = {
       "Hireflow le da a tu equipo un espacio de trabajo seguro para organizar puestos, candidatos, entrevistas y las decisiones detrás de cada contratación.",
     previewJobTitle: "Diseñador de Producto Senior",
     previewJobStatus: "Abierto",
+    pauseDemo: "Pausar animación",
+    playDemo: "Reproducir animación",
     features: [
       {
         title: "Espacios de trabajo aislados por equipo",
@@ -90,13 +92,6 @@ export const es: Dictionary = {
     registerCta: "Crear cuenta",
     registerPending: "Creando cuenta…",
     registerHasAccount: "¿Ya tienes una cuenta?",
-    sidebarEyebrow: "Contratación sin complicaciones",
-    loginSidebarHeading: "Mantén a cada candidato avanzando.",
-    loginSidebarBody:
-      "Un espacio de trabajo seguro para los puestos, flujos de candidatos y decisiones de contratación de tu equipo.",
-    registerSidebarHeading: "Reúne a tu equipo en un solo flujo compartido.",
-    registerSidebarBody:
-      "Crea un espacio de trabajo, invita a tu equipo y empieza a seguir cada puesto y candidato desde un solo lugar.",
     fieldEmail: "Correo electrónico",
     fieldPassword: "Contraseña",
     fieldDisplayName: "Nombre para mostrar",
