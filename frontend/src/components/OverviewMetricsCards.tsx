@@ -11,9 +11,9 @@ import type { Dictionary } from "@/i18n/dictionaries";
 function kpis(dict: Dictionary): { key: "total" | keyof JobCounts; label: string; dotClass: string }[] {
   return [
     { key: "total", label: dict.workspaces.totalCandidates, dotClass: "bg-brand" },
-    { key: "open", label: dict.workspaces.openJobs, dotClass: "bg-emerald-500" },
-    { key: "draft", label: dict.workspaces.draftJobs, dotClass: "bg-slate-400" },
-    { key: "closed", label: dict.workspaces.closedJobs, dotClass: "bg-slate-400" },
+    { key: "open", label: dict.workspaces.openJobs, dotClass: "bg-success-text" },
+    { key: "draft", label: dict.workspaces.draftJobs, dotClass: "bg-text-muted" },
+    { key: "closed", label: dict.workspaces.closedJobs, dotClass: "bg-text-muted" },
   ];
 }
 

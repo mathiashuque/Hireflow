@@ -107,7 +107,7 @@ export function Dialog({ open, onClose, title, description, children, preventClo
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-4 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay px-4 py-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

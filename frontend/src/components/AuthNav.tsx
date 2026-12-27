@@ -28,7 +28,7 @@ export function AuthNav() {
           whileTap={tapScale.whileTap}
           transition={tapScale.transition}
           onClick={() => void logout()}
-          className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="rounded-full bg-text-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {dict.nav.logout}
         </motion.button>
@@ -46,7 +46,7 @@ export function AuthNav() {
       </Link>
       <Link
         href={href("/register")}
-        className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="rounded-full bg-text-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {dict.nav.signup}
       </Link>

@@ -8,11 +8,11 @@ type Size = "sm" | "md";
 
 const VARIANT_STYLES: Record<Variant, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-strong focus-visible:outline-brand disabled:bg-slate-300",
+    "bg-brand-solid text-on-brand hover:bg-brand-solid-hover focus-visible:outline-brand disabled:opacity-50",
   secondary:
     "border border-border-strong bg-surface text-text-secondary hover:bg-surface-muted focus-visible:outline-brand disabled:opacity-50",
   danger:
-    "border border-red-200 text-danger-text hover:bg-danger-soft focus-visible:outline-red-500 disabled:opacity-50",
+    "border border-danger-text/30 text-danger-text hover:bg-danger-soft focus-visible:outline-danger-text disabled:opacity-50",
   ghost: "text-text-secondary hover:bg-surface-muted focus-visible:outline-brand disabled:opacity-50",
 };
 

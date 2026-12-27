@@ -188,7 +188,7 @@ function JobsContent({
               onClick={() => onFilterChange(option)}
               aria-pressed={filter === option}
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                filter === option ? "bg-slate-900 text-white" : "bg-surface-muted text-text-secondary hover:bg-border"
+                filter === option ? "bg-text-primary text-canvas" : "bg-surface-muted text-text-secondary hover:bg-border"
               }`}
             >
               {option === "All" ? dict.jobs.filterAll : jobStatusLabel(dict, option)}
