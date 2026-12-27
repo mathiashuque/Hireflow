@@ -21,7 +21,7 @@ export function FooterCredit() {
         {CANDIDATE_STAGES.slice(0, DELAYS.length).map((stage, index) => (
           <span
             key={stage}
-            className={`size-2 rounded-full opacity-35 transition group-hover:scale-125 group-hover:opacity-100 group-focus-visible:opacity-100 ${DELAYS[index]} ${STAGE_STYLES[stage].fill}`}
+            className={`size-2 rounded-full opacity-50 transition group-hover:scale-125 group-hover:opacity-100 group-focus-visible:opacity-100 ${DELAYS[index]} ${STAGE_STYLES[stage].fill}`}
           />
         ))}
       </span>
