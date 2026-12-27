@@ -233,6 +233,7 @@ export const es: Dictionary = {
     moveCandidateAlreadyInStage: "El candidato ya está en esta etapa.",
     movePermissionDenied: "No tienes permiso para mover a este candidato.",
     moveFailed: "Ocurrió un error al mover a este candidato. Inténtalo de nuevo.",
+    moveAnnouncement: (name: string, stage: string) => `${name} pasó a ${stage}.`,
     moveNotice: (name: string) => `${name} fue modificado por alguien más. El tablero se actualizó.`,
   },
   candidates: {

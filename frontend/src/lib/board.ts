@@ -1,0 +1,33 @@
+import type { Candidate, CandidateStage } from "@/lib/api/candidates";
+
+/** Moves that were shown but not yet confirmed by the server, by candidate id. */
+export type PendingMoves = Readonly<Record<string, CandidateStage>>;
+
+/** A column's place on screen, in viewport pixels. */
+export type StageRect = { stage: CandidateStage; left: number; top: number; right: number; bottom: number };
+
+/** The board as shown: server data with unconfirmed moves laid over it. */
+export function overlayPending(candidates: Candidate[], pending: PendingMoves): Candidate[] {
+  return candidates.map((candidate) => {
+    const stage = pending[candidate.id];
+    return stage ? { ...candidate, stage } : candidate;
+  });
+}
+
+/** The column under a point, or `null` between or outside columns. */
+export function stageAtPoint(x: number, y: number, rects: StageRect[]): CandidateStage | null {
+  const hit = rects.find((rect) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom);
+  return hit?.stage ?? null;
+}
+
+/**
+ * Takes a reloaded list, but keeps any candidate already known in a newer state: a reload
+ * that started before a move was saved can finish after it.
+ */
+export function mergeFresh(previous: Candidate[], next: Candidate[]): Candidate[] {
+  const known = new Map(previous.map((candidate) => [candidate.id, candidate]));
+  return next.map((candidate) => {
+    const current = known.get(candidate.id);
+    return current && Date.parse(current.updatedAt) > Date.parse(candidate.updatedAt) ? current : candidate;
+  });
+}

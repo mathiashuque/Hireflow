@@ -239,6 +239,7 @@ export const en = {
     moveCandidateAlreadyInStage: "The candidate is already in this stage.",
     movePermissionDenied: "You don't have permission to move this candidate.",
     moveFailed: "Something went wrong moving this candidate. Please try again.",
+    moveAnnouncement: (name: string, stage: string) => `${name} moved to ${stage}.`,
     moveNotice: (name: string) => `${name} was changed by someone else. The board has been refreshed.`,
   },
   candidates: {
