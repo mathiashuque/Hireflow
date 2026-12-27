@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { ApiUnavailableError } from "@/lib/api/client";
 import { acceptInvitation } from "@/lib/api/workspaces";
 import { PublicShell } from "@/components/shell/PublicShell";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { Button } from "@/components/ui/Button";
 import { SkeletonBlock } from "@/components/ui/Skeleton";
 import { fadeIn } from "@/lib/motion";
@@ -77,7 +78,7 @@ export default function InvitationAcceptPage(props: PageProps<"/[lang]/invitatio
   return (
     <PublicShell>
       <div className="flex flex-1 items-center justify-center py-16">
-        <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 text-center">
+        <div className="w-full max-w-md text-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={state.status}
@@ -125,7 +126,7 @@ function InvitationContent({
   if (state.status === "invalid") {
     return (
       <div className="max-w-sm">
-        <h1 className="text-xl font-semibold text-text-primary">{dict.invitations.invalidTitle}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-text-primary">{dict.invitations.invalidTitle}</h1>
         <p className="mt-2 text-sm text-text-secondary">{dict.invitations.invalidDescription}</p>
         <Link href={dashboardHref} className="mt-4 inline-block text-sm font-medium text-brand hover:underline">
           {dict.invitations.backToDashboard}
@@ -136,7 +137,7 @@ function InvitationContent({
 
   return (
     <div className="max-w-sm">
-      <h1 className="text-xl font-semibold text-text-primary">{dict.invitations.acceptedTitle}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-text-primary">{dict.invitations.acceptedTitle}</h1>
       <p className="mt-2 text-sm text-text-secondary">{dict.invitations.acceptedDescription}</p>
       <WorkspaceLink workspaceId={state.workspaceId} label={dict.invitations.goToWorkspace} />
     </div>
@@ -148,7 +149,7 @@ function WorkspaceLink({ workspaceId, label }: { workspaceId: string; label: str
   return (
     <Link
       href={href(`/workspaces/${workspaceId}`)}
-      className="mt-4 inline-flex items-center justify-center rounded-lg bg-brand-solid px-4 py-2 text-sm font-medium text-on-brand transition hover:bg-brand-solid-hover"
+      className={`mt-6 ${buttonStyles({ variant: "primary" })}`}
     >
       {label}
     </Link>

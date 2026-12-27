@@ -52,7 +52,7 @@ export function PendingInvitationsList({ workspaceId, invitations, onRevoked }: 
         initial="hidden"
         animate="show"
         variants={staggerContainer}
-        className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface"
+        className="flex flex-col divide-y divide-border border-y border-border"
       >
         {invitations.map((invitation) => {
           const isExpired = new Date(invitation.expiresAt).getTime() <= now;
@@ -62,11 +62,11 @@ export function PendingInvitationsList({ workspaceId, invitations, onRevoked }: 
               key={invitation.id}
               layout
               variants={staggerItem}
-              className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-2 py-3"
             >
-              <div>
-                <p className="text-sm text-text-primary">{invitation.email}</p>
-                <p className="text-xs text-text-muted">
+              <div className="min-w-0 break-words">
+                <p className="font-medium text-text-primary">{invitation.email}</p>
+                <p className="mt-0.5 text-sm text-text-muted">
                   {roleLabel(dict, invitation.role)} · {dict.invitations.invitedBy(invitation.invitedByDisplayName)} ·{" "}
                   {isExpired ? dict.invitations.expired : dict.invitations.expires(formatDate(invitation.expiresAt))}
                 </p>

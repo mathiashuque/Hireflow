@@ -187,8 +187,8 @@ function JobsContent({
               type="button"
               onClick={() => onFilterChange(option)}
               aria-pressed={filter === option}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
-                filter === option ? "bg-text-primary text-canvas" : "bg-surface-muted text-text-secondary hover:bg-border"
+              className={`shrink-0 h-8 rounded-lg px-3 text-[13px] font-medium transition-colors ${
+                filter === option ? "bg-text-primary text-canvas" : "text-text-secondary hover:bg-surface-muted hover:text-text-primary"
               }`}
             >
               {option === "All" ? dict.jobs.filterAll : jobStatusLabel(dict, option)}
@@ -223,17 +223,17 @@ function JobsContent({
               initial="hidden"
               animate="show"
               variants={staggerContainer}
-              className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface"
+              className="flex flex-col divide-y divide-border border-y border-border"
             >
               {jobs.map((job) => (
                 <motion.li key={job.id} variants={staggerItem}>
                   <Link
                     href={href(`/workspaces/${workspace.id}/jobs/${job.id}`)}
-                    className="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-surface-muted"
+                    className="flex items-center justify-between gap-4 px-2 py-4 transition-colors hover:bg-surface-muted sm:px-3"
                   >
-                    <div>
-                      <p className="text-sm font-medium text-text-primary">{job.title}</p>
-                      <p className="mt-0.5 text-xs text-text-muted">
+                    <div className="min-w-0 break-words">
+                      <p className="font-medium text-text-primary">{job.title}</p>
+                      <p className="mt-0.5 text-sm text-text-muted">
                         {dict.jobs.updated} {formatDate(job.updatedAt)}
                       </p>
                     </div>
@@ -261,8 +261,8 @@ function CreateJobPanel({
   dict: Dictionary;
 }) {
   return (
-    <Card className="p-4">
-      <h2 className="text-sm font-semibold text-text-primary">{dict.jobs.createJobHeading}</h2>
+    <Card className="p-5 sm:p-6">
+      <h2 className="text-lg font-semibold text-text-primary">{dict.jobs.createJobHeading}</h2>
       <p className="mt-1 text-sm text-text-muted">{dict.jobs.createJobHint}</p>
       <div className="mt-4">
         <JobDetailsForm

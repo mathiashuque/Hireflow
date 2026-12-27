@@ -70,7 +70,7 @@ export function MembersList({ workspaceId, members, currentUserId, canManage, on
         initial="hidden"
         animate="show"
         variants={staggerContainer}
-        className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface"
+        className="flex flex-col divide-y divide-border border-y border-border"
       >
         {members.map((member) => {
           const isLastOwner = member.role === "Owner" && ownerCount <= 1;
@@ -81,10 +81,10 @@ export function MembersList({ workspaceId, members, currentUserId, canManage, on
               key={member.userId}
               layout
               variants={staggerItem}
-              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 py-3"
             >
-              <div>
-                <span className="text-sm text-text-primary">{member.displayName}</span>
+              <div className="min-w-0 break-words">
+                <span className="font-medium text-text-primary">{member.displayName}</span>
                 {member.userId === currentUserId ? <span className="ml-2 text-xs text-text-muted">({dict.common.you})</span> : null}
               </div>
 
@@ -99,7 +99,7 @@ export function MembersList({ workspaceId, members, currentUserId, canManage, on
                     disabled={isPending || isLastOwner}
                     onChange={(event) => void handleRoleChange(member.userId, event.target.value as WorkspaceRole)}
                     title={isLastOwner ? dict.members.lastOwnerTitle : undefined}
-                    className="rounded-lg border border-border-strong h-8 min-w-0 bg-surface px-2 text-[13px] text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
+                    className="h-8 min-w-0 rounded-lg border border-border-strong bg-surface px-2 text-[13px] text-text-primary transition disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted"
                   >
                     {ROLES.map((role) => (
                       <option key={role} value={role}>
@@ -118,7 +118,7 @@ export function MembersList({ workspaceId, members, currentUserId, canManage, on
                   </Button>
                 </div>
               ) : (
-                <span className="text-xs uppercase tracking-wide text-text-muted">{roleLabel(dict, member.role)}</span>
+                <span className="text-sm text-text-muted">{roleLabel(dict, member.role)}</span>
               )}
             </motion.li>
           );

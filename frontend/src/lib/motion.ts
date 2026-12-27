@@ -70,13 +70,7 @@ export const collapsePanel: Variants = {
   exit: { opacity: 0, height: 0, marginTop: 0, transition: quickTransition },
 };
 
-/** Restrained hover/tap feedback for interactive cards and controls. */
-export const hoverLift = {
-  whileHover: { y: -2 },
-  whileTap: { y: 0, scale: 0.98 },
-  transition: quickTransition,
-};
-
+/** Restrained tap feedback for controls. */
 export const tapScale = {
   whileTap: { scale: 0.97 },
   transition: quickTransition,

@@ -79,7 +79,7 @@ export function CandidateBoard({ workspaceId, candidates, canManage, onSaved, on
           onPointerDown={() => {
             refocusId.current = null;
           }}
-          className="flex gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-5 lg:overflow-visible"
+          className="relative flex gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-5 lg:overflow-visible"
         >
           {CANDIDATE_STAGES.map((stage) => {
             const cards = board.candidates.filter((candidate) => candidate.stage === stage);

@@ -302,7 +302,7 @@ function CandidateDetail({
   formatDateTime: (iso: string) => string;
 }) {
   return (
-    <Reveal className="flex flex-col gap-8">
+    <Reveal className="flex flex-col gap-12">
       <AnimatedStatus id={conflictMessage}>
         <StatusBanner tone="warning" role="alert">
           {conflictMessage}
@@ -310,11 +310,11 @@ function CandidateDetail({
       </AnimatedStatus>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <CandidateStageBadge stage={candidate.stage} />
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-text-primary">{candidate.name}</h1>
-          <p className="mt-1 text-sm text-text-secondary">{candidate.email}</p>
-          <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance break-words text-text-primary sm:text-4xl">{candidate.name}</h1>
+          <p className="mt-2 break-words text-text-secondary">{candidate.email}</p>
+          <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
             <div>
               <dt className="inline font-medium">{dict.candidates.added}</dt> <dd className="inline">{formatDateTime(candidate.createdAt)}</dd>
             </div>
@@ -331,11 +331,11 @@ function CandidateDetail({
         ) : null}
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-        <div className="flex flex-col gap-6">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start">
+        <div className="flex flex-col gap-10">
           {canManage ? (
             <div>
-              <h2 className="text-sm font-semibold text-text-primary">{dict.candidates.moveStage}</h2>
+              <h2 className="text-lg font-semibold text-text-primary">{dict.candidates.moveStage}</h2>
               <div className="mt-2">
                 <CandidateStageMoveControl currentStage={candidate.stage} labelPrefix={dict.candidates.moveCandidatePrefix} onMove={onMoveStage} />
               </div>
@@ -356,19 +356,19 @@ function CandidateDetail({
           {!canManage ? <p className="text-xs text-text-muted">{dict.candidates.readOnlyNotice}</p> : null}
 
           <div>
-            <h2 className="text-sm font-semibold text-text-primary">{dict.candidates.stageHistory}</h2>
-            <div className="mt-2">
+            <h2 className="text-lg font-semibold text-text-primary">{dict.candidates.stageHistory}</h2>
+            <div className="mt-4">
               <CandidateStageHistoryTimeline history={history} />
             </div>
           </div>
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-text-primary">{dict.candidates.internalNotes}</h2>
+          <h2 className="text-lg font-semibold text-text-primary">{dict.candidates.internalNotes}</h2>
           <div className="mt-2">
             <CandidateNoteComposer onSubmit={onAddNote} />
           </div>
-          <div className="mt-4">
+          <div className="mt-8">
             <CandidateNotesTimeline notes={notes} />
           </div>
         </div>

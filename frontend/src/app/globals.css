@@ -156,13 +156,6 @@ body {
   }
 }
 
-/* Background-image dot texture used sparingly behind hero/empty-state panels. */
-.bg-grid-fade {
-  background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

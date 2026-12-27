@@ -184,9 +184,9 @@ function WorkspaceContent({
 
       <WorkspaceNav workspaceId={workspace.id} />
 
-      <div className={isOwner ? "grid gap-10 lg:grid-cols-2 lg:items-start" : "flex flex-col gap-8"}>
+      <div className={isOwner ? "grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start" : "flex flex-col gap-8"}>
         <div>
-          <h2 className="text-sm font-semibold text-text-primary">{dict.members.members}</h2>
+          <h2 className="text-lg font-semibold text-text-primary">{dict.members.members}</h2>
           <div className="mt-3">
             <MembersList
               workspaceId={workspace.id}
@@ -199,9 +199,9 @@ function WorkspaceContent({
         </div>
 
         {isOwner ? (
-          <div className="flex flex-col gap-8">
+          <div className="flex min-w-0 flex-col gap-10">
             <div>
-              <h2 className="text-sm font-semibold text-text-primary">{dict.members.inviteSomeone}</h2>
+              <h2 className="text-lg font-semibold text-text-primary">{dict.members.inviteSomeone}</h2>
               <div className="mt-3 flex flex-col gap-4">
                 {justCreated ? (
                   <OneTimeInvitationLink invitation={justCreated} onDismiss={onDismissJustCreated} />
@@ -212,7 +212,7 @@ function WorkspaceContent({
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-text-primary">{dict.members.pendingInvitations}</h2>
+              <h2 className="text-lg font-semibold text-text-primary">{dict.members.pendingInvitations}</h2>
               <div className="mt-3">
                 <PendingInvitationsList
                   workspaceId={workspace.id}

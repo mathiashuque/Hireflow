@@ -12,6 +12,7 @@ import { OverviewMetricsCards } from "@/components/OverviewMetricsCards";
 import { JobWorkloadList } from "@/components/JobWorkloadList";
 import { RecentActivityFeed } from "@/components/RecentActivityFeed";
 import { AppShell } from "@/components/shell/AppShell";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Skeleton, SkeletonBlock } from "@/components/ui/Skeleton";
@@ -166,12 +167,12 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
   const { dict, href } = useI18n();
 
   return (
-    <Reveal className="flex flex-col gap-8">
+    <Reveal className="flex flex-col gap-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <WorkspaceMonogram name={overview.name} />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">{overview.name}</h1>
+          <div className="min-w-0">
+            <h1 className="text-3xl font-semibold tracking-tight text-balance break-words text-text-primary sm:text-4xl">{overview.name}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-strong">
                 {roleLabel(dict, overview.role)}
@@ -183,7 +184,7 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
 
         <Link
           href={href(`/workspaces/${overview.workspaceId}/jobs`)}
-          className="inline-flex items-center justify-center rounded-lg border border-border-strong px-3.5 py-1.5 text-sm font-medium text-text-secondary transition hover:bg-surface-muted"
+          className={buttonStyles()}
         >
           {dict.workspaces.viewJobs}
         </Link>
@@ -199,7 +200,7 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <section aria-labelledby="active-jobs-heading" className="lg:col-span-7">
-          <h2 id="active-jobs-heading" className="text-sm font-semibold text-text-primary">
+          <h2 id="active-jobs-heading" className="text-lg font-semibold text-text-primary">
             {dict.workspaces.activeJobs}
           </h2>
           <div className="mt-3">
@@ -208,7 +209,7 @@ function WorkspaceOverviewContent({ overview }: { overview: WorkspaceOverview })
         </section>
 
         <section aria-labelledby="recent-activity-heading" className="lg:col-span-5">
-          <h2 id="recent-activity-heading" className="text-sm font-semibold text-text-primary">
+          <h2 id="recent-activity-heading" className="text-lg font-semibold text-text-primary">
             {dict.workspaces.recentActivity}
           </h2>
           <div className="mt-3">
