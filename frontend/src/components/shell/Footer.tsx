@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { FooterCredit } from "@/components/shell/FooterCredit";
 import { FooterAuthLink } from "@/components/shell/FooterAuthLink";
 import { useI18n } from "@/i18n/LocaleProvider";
 
@@ -35,6 +36,9 @@ export function Footer({ variant }: FooterProps) {
             <FooterAuthLink />
           )}
         </nav>
+      </div>
+      <div className="mx-auto flex w-full max-w-6xl justify-center px-4 pb-6 sm:justify-start sm:px-8">
+        <FooterCredit />
       </div>
     </footer>
   );
